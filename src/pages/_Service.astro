@@ -1,0 +1,46 @@
+---
+import Interior from './_Interior.astro';
+import PhoneText from './_PhoneText.astro';
+
+interface Props {
+  title: string;
+  crumb: string;
+  heading: string;
+  intro: string;
+  question: string;
+  action?: string;
+  branch?: 'personal' | 'business' | 'estate';
+  topics: [string, string][];
+  links: [string, string][];
+}
+
+const { topics, links, ...page } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/\/+$/, '') + '/', Astro.site).href;
+const schema = page.branch ? [{
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  '@id': url + '#service',
+  mainEntityOfPage: { '@id': url + '#page' },
+  name: page.heading,
+  description: page.intro,
+  url,
+  provider: { '@id': new URL('/#firm', Astro.site).href },
+  areaServed: ['Toms River, NJ', 'Ocean County, NJ'],
+}] : [];
+---
+<Interior {...page} description={page.intro} schema={schema}>
+  <div class="inside-columns">
+    <div class="inside-articles">
+      {topics.map(([label, copy]) => <section>
+        <h2>{label}</h2>
+        <p><PhoneText text={copy} /></p>
+      </section>)}
+    </div>
+    <aside class="inside-related">
+      <h2>Useful links</h2>
+      {links.map(([label, url]) => (
+        <a href={url}>{label}<span aria-hidden="true">{url.startsWith('https:') ? '↗' : '→'}</span></a>
+      ))}
+    </aside>
+  </div>
+</Interior>

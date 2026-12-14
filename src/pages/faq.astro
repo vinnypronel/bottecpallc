@@ -1,0 +1,49 @@
+---
+import Interior from './_Interior.astro';
+import PhoneText from './_PhoneText.astro';
+
+const questions = [
+  ['Where is Botte CPA located?', 'Our office is at 44 Washington Street, Suite 106, Toms River, NJ 08753. Regular hours are Monday through Friday, 8:30 AM to 4:30 PM Eastern. Call to confirm filing season hours.'],
+  ['How do I request an appointment?', 'Call the office at 732-281-2700 to ask about availability. If you’re contacting us for the first time, tell us whether you need help with a personal return, business, trust or estate.'],
+  ['I’ve worked with Michael Delaney. Who should I contact now?', 'Nick Botte is taking over Michael Delaney’s Toms River practice. Call 732-281-2700 with questions about the transition or your next appointment.'],
+  ['What should I bring to my tax appointment?', 'Start with a photo ID, last year’s returns and the income forms you’ve received. Use the document checklist to find records for your situation, such as pension statements or a business income summary.'],
+  ['How much will tax preparation cost?', 'Your fee depends on the work involved. Call the office to discuss your situation and request a personalized quote.'],
+  ['Can I email my tax documents?', 'Please keep tax documents, tax identification numbers and banking details out of email, chat and the inquiry form. Call us first to arrange how to share your records.'],
+  ['What can I ask about for my small business?', 'Botte CPA helps with business tax preparation, bookkeeping, payroll and sales tax. When you call, mention the type of business and which records you already keep.'],
+  ['What if I received a tax notice?', 'Check who sent the letter and mark any response deadline. Call the office to ask if we can help. Keep the full notice available and leave private details out of your inquiry.'],
+  ['Where can I check my refund?', 'The IRS and New Jersey Division of Taxation each have a refund tracker. You can find both official links on the tax resources page.'],
+];
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': new URL('/faq/#page', Astro.site).href,
+  mainEntity: questions.map(([name, text]) => ({
+    '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+  })),
+}];
+---
+<Interior
+  title="Tax Preparation & Office FAQs | Botte CPA, Toms River"
+  description="Find answers about appointments, tax documents, fees, refunds and the transition of Michael Delaney’s Toms River practice to Nick Botte."
+  crumb="FAQ"
+  heading="Frequently asked questions"
+  intro="Find answers about your first visit, returning to the practice and getting your paperwork together."
+  question="Still have a question?"
+  schema={schema}
+>
+  <div class="inside-columns">
+    <div class="inside-faq">
+      {questions.map(([question, answer]) => <details>
+        <summary>{question}</summary>
+        <p><PhoneText text={answer} /></p>
+      </details>)}
+    </div>
+    <aside class="inside-related">
+      <h2>Quick links</h2>
+      <a href="/what-to-bring/">Document checklist <span aria-hidden="true">→</span></a>
+      <a href="/resources/">Tax resources <span aria-hidden="true">→</span></a>
+      <a href="/services/tax-notices/">Tax notice guide <span aria-hidden="true">→</span></a>
+      <a href="/office/">Office & directions <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</Interior>

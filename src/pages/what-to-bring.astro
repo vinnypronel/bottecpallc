@@ -1,0 +1,211 @@
+---
+import Interior from './_Interior.astro';
+
+// Keep the order stable for progress saved by earlier versions of the checklist.
+const sections = [
+  {
+    id: 'household',
+    title: 'You & your household',
+    items: [
+      'Photo ID for you and your spouse, if filing jointly',
+      'Last year’s federal and New Jersey returns',
+      'IRS Identity Protection PIN letter, if issued',
+      'Dependent information and childcare provider records',
+      'Direct deposit details, if needed, to bring in person',
+    ],
+  },
+  {
+    id: 'income',
+    title: 'Income statements',
+    items: [
+      'W-2 forms from all employers',
+      'Freelance or contract income forms, including 1099-NEC, 1099-MISC and 1099-K',
+      'Interest, dividend and brokerage statements, including 1099-INT, 1099-DIV and 1099-B',
+      'Retirement and Social Security forms, including 1099-R and SSA-1099',
+      'Schedule K-1 from a partnership, S corporation, trust or estate',
+      'Form 1099-G for unemployment or a state tax refund',
+    ],
+  },
+  {
+    id: 'property',
+    title: 'Home, health & education',
+    items: [
+      'Mortgage interest statement (Form 1098) and property tax bills',
+      'Marketplace health insurance statement (Form 1095-A)',
+      'Health savings account statements, including 5498-SA and 1099-SA',
+      'Tuition and student loan interest forms (1098-T and 1098-E)',
+      'Donation receipts and out-of-pocket medical and dental expense totals',
+    ],
+  },
+  {
+    id: 'business-records',
+    title: 'Business & rental records',
+    items: [
+      'Year-end income and expense summary or profit and loss statement',
+      'Business bank and credit card statements, equipment and vehicle purchases',
+      'Business mileage log and total annual mileage',
+      'Rental income and expense records, including repairs, insurance and management fees',
+      'Closing documents for real estate purchases, sales or refinancing',
+    ],
+  },
+];
+const total = sections.reduce((sum, group) => sum + group.items.length, 0);
+---
+<Interior
+  title="Tax Appointment Document Checklist | Botte CPA, Toms River"
+  description="Check off and print your tax appointment records, including income statements, home expenses, business records and prior-year returns."
+  crumb="What to bring"
+  heading="Tax appointment checklist"
+  intro="Check off the records you’ve gathered. Skip anything that doesn’t apply to you, then print the list or save it as a PDF."
+  question="Unsure what to bring?"
+>
+  <div class="checklist">
+    <div class="checklist-tools">
+      <div>
+        <p id="checklist-progress" aria-live="polite">0 of {total} items checked</p>
+        <progress aria-labelledby="checklist-progress" value="0" max={total}></progress>
+      </div>
+      <div class="checklist-actions">
+        <button type="button" class="secondary-btn" id="checklist-reset" disabled>Reset checklist</button>
+        <button type="button" class="primary" id="checklist-print">Print checklist</button>
+      </div>
+    </div>
+    <p id="checklist-storage">Only checkmarks are saved in this browser. Reset the list to clear them on a shared device.</p>
+    <div class="checklist-grid">
+      {sections.map(({id, title, items}) => (
+        <section id={id}>
+          <h2>{title}</h2>
+          <ul>
+            {items.map(item => <li>
+              <label>
+                <input type="checkbox" class="doc-check" autocomplete="off" />
+                <span>{item}</span>
+              </label>
+            </li>)}
+          </ul>
+        </section>
+      ))}
+    </div>
+    <p class="inside-note">Keep tax IDs, banking details and documents out of email and chat. <a href="/office/">Call the office</a> to arrange how to share your records.</p>
+    <p class="checklist-source">See also <a href="https://www.irs.gov/filing/gather-your-documents">the IRS guide to gathering tax documents</a>.</p>
+  </div>
+</Interior>
+
+<style>
+  .checklist-tools, .checklist-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+  }
+  .checklist-tools > div:first-child { flex: 1 1 16rem; max-width: 29rem; }
+  .checklist-actions { gap: .65rem; }
+  .checklist-actions button { padding: .72rem 1rem; }
+  .checklist-actions button:disabled { opacity: .6; cursor: default; }
+  #checklist-progress { margin: 0; font-size: 1.125rem; font-weight: 650; color: var(--ink); }
+  #checklist-storage { margin-top: .8rem; font-size: .97rem; }
+  progress {
+    width: 100%;
+    border: 0;
+    height: .46rem;
+    display: block;
+    background: var(--mist);
+    accent-color: var(--accent);
+    margin-top: .6rem;
+  }
+  progress::-webkit-progress-bar { background: var(--mist); }
+  progress::-webkit-progress-value { background: var(--accent); }
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 2.5rem 5vw;
+    margin-top: 2.6rem;
+  }
+  .checklist-grid h2 { font-size: clamp(1.85rem,2.6vw,2.3rem); }
+  .checklist-grid section { scroll-margin-top: 1rem; }
+  .checklist-grid ul { list-style: none; margin: 1rem 0 0; padding: 0; }
+  .checklist-grid li { border-top: 1px solid var(--rule); }
+  .checklist-grid label {
+    display: flex;
+    align-items: flex-start;
+    gap: .9rem;
+    padding: .92rem .25rem;
+    line-height: 1.45;
+    cursor: pointer;
+    min-height: 48px;
+  }
+  .doc-check {
+    width: 1.32rem;
+    height: 1.32rem;
+    margin: .08rem 0 0;
+    flex: none;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  label:has(:checked) { color: var(--ink-soft); background-color: #f1f6fa; }
+  input:checked + span { text-decoration: line-through; text-decoration-color: var(--accent); }
+  @media (max-width: 760px) {
+    .checklist-grid { grid-template-columns: 1fr; gap: 1.8rem; }
+    .checklist-tools > div:first-child { max-width: none; }
+    .checklist-actions { width: 100%; }
+    .checklist-actions button { padding-inline: .45rem; flex: 1 1 8rem; }
+  }
+  @media print {
+    :global(.inside-head nav), :global(.inside-contact), :global(.inside-intro p),
+    .checklist-actions, .checklist-source, #checklist-storage, progress { display: none !important; }
+    :global(.inside .wrap) { width: 100%; }
+    :global(.inside-head), :global(.inside-content) { padding: 0; background: white; }
+    :global(.inside-intro) { display: block; }
+    :global(.inside-intro h1) { font-size: 19pt; }
+    .checklist::before { content: 'Botte CPA, LLC   ·   732-281-2700   ·   44 Washington Street, Suite 106, Toms River, NJ'; }
+    .checklist, #checklist-progress, .checklist .inside-note { font-size: 10.5pt; color: black; }
+    .checklist .inside-note { margin-top: .6rem; padding: 0; }
+    .checklist-grid { display: block; margin-top: .3rem; }
+    .checklist-grid section { break-inside: avoid; }
+    .checklist-grid h2 { margin-top: .55rem; font-size: 13pt; }
+    .checklist-grid ul { margin-top: .35rem; }
+    .checklist-grid label { min-height: 0; padding: .19rem 0; gap: .45rem; line-height: 1.25; }
+    .doc-check { width: 10pt; height: 10pt; }
+  }
+</style>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const panel = document.querySelector<HTMLElement>('.checklist');
+    if (!panel || panel.dataset.ready) return;
+    panel.dataset.ready = 'true';
+    const boxes = [...panel.querySelectorAll<HTMLInputElement>('.doc-check')];
+    const counter = panel.querySelector<HTMLElement>('#checklist-progress')!;
+    const progress = panel.querySelector('progress')!;
+    const reset = panel.querySelector<HTMLButtonElement>('#checklist-reset')!;
+    const key = 'botte_doc_checklist_v1';
+    function storageUnavailable() {
+      panel!.querySelector('#checklist-storage')!.textContent =
+        'This browser can’t save your progress. Print the list or save it as a PDF before leaving.';
+    }
+    function update() {
+      const count = boxes.filter(box => box.checked).length;
+      counter.textContent = `${count} of ${boxes.length} items checked`;
+      progress.value = count;
+      reset.disabled = !count;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) || '[]');
+      if (Array.isArray(saved)) boxes.forEach((box, index) => box.checked = saved[index] === true);
+    } catch { storageUnavailable(); }
+    update();
+    panel.addEventListener('change', () => {
+      update();
+      try {
+        if (progress.value) localStorage.setItem(key, JSON.stringify(boxes.map(box => box.checked)));
+        else localStorage.removeItem(key);
+      } catch { storageUnavailable(); }
+    });
+    reset.addEventListener('click', () => {
+      boxes.forEach(box => box.checked = false);
+      panel.dispatchEvent(new Event('change'));
+    });
+    panel.querySelector('#checklist-print')!.addEventListener('click', () => window.print());
+  });
+</script>

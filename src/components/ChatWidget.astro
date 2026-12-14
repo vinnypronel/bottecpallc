@@ -1,0 +1,222 @@
+<div id="botte-chat" class="chat-widget">
+  <button
+    type="button"
+    class="chat-launcher"
+    data-chat-launcher
+    aria-haspopup="dialog"
+    aria-controls="botte-chat-panel"
+    aria-label="Open Botte CPA Assistant" title="Ask Botte CPA"
+  >
+    <svg class="chat-launcher-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+    </svg>
+
+  </button>
+
+  <dialog
+    id="botte-chat-panel"
+    class="chat-panel"
+    data-chat-panel
+    aria-label="Botte CPA Assistant"
+  >
+    <div class="chat-header">
+      <div class="chat-header-text">
+        <p id="chat-title" class="chat-title" tabindex="-1" autofocus>Botte CPA Assistant</p>
+        <p class="chat-subtitle">Automated office guide · Toms River, NJ</p>
+      </div>
+      <button
+        type="button"
+        class="chat-close"
+        data-chat-close
+        aria-label="Close assistant"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="chat-body" data-chat-log data-lenis-prevent role="log" aria-live="polite">
+      <div class="chat-msg chat-msg--bot">
+        <div class="chat-bubble">
+          <p>Welcome to Botte CPA. Choose a topic or ask a question about the office.</p>
+        </div>
+      </div>
+      <div class="chat-chips" data-chat-chips role="group" aria-label="Quick questions"></div>
+    </div>
+
+    <form class="chat-form" data-chat-form method="dialog">
+      <label class="chat-sr-only" for="botte-chat-input">Ask a question</label>
+      <input
+        id="botte-chat-input"
+        class="chat-input"
+        data-chat-input
+        type="text"
+        placeholder="Ask about the office…"
+        autocomplete="off"
+        maxlength="240"
+      />
+      <button type="submit" class="chat-send" aria-label="Send message">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13" />
+          <path d="m22 2-7 20-4-9-9-4Z" />
+        </svg>
+      </button>
+    </form>
+
+    <p class="chat-disclaimer">No personal tax advice. Keep tax IDs, bank details and tax documents out of chat.</p>
+  </dialog>
+</div>
+
+<script src="../chat.ts"></script>
+
+<style is:global>
+  .chat-launcher {
+    position: fixed;
+    z-index: 45;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: calc(max(var(--action-offset, 0px), env(safe-area-inset-bottom)) + 16px);
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    border: 1px solid #fefefe;
+    border-radius: 50%;
+    background: #102942;
+    color: white;
+    box-shadow: 0 6px 18px rgb(16 41 66 / 20%);
+    visibility: hidden;
+    opacity: 0;
+  }
+  .chat-launcher-icon { width: 22px; height: 22px; }
+  html:not(:has(dialog[open])) .chat-launcher.available {
+    visibility: visible;
+    opacity: 1;
+  }
+  .chat-launcher:hover { background: #2866a4; }
+  .chat-panel {
+    width: min(27rem, calc(100vw - 1.25rem));
+    height: min(38rem, calc(var(--dialog-height, 100dvh) - 1.5rem));
+    max-height: none;
+    max-width: none;
+    padding: 0;
+    border: none;
+    border-radius: 12px;
+    margin: auto;
+    background: white;
+    color: #102942;
+    box-shadow: 0 12px 48px rgb(16 41 66 / 28%);
+    overflow: hidden;
+  }
+  .chat-panel[open] { display: flex; flex-direction: column; }
+  @media (min-width: 768px) and (min-height: 670px) {
+    .chat-panel { margin: auto 1.5rem 1.5rem auto; }
+  }
+  .chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem;
+    padding: 1.1rem 1rem 1rem 1.2rem;
+    background: #102942;
+    color: white;
+  }
+  .chat-title { margin: 0; font: 400 1.5rem/1.15 var(--display, Georgia, serif); }
+  .chat-title:focus { outline: none; }
+  .chat-subtitle { margin: .2rem 0 0; color: #d8e7f7; font-size: .8rem; }
+  .chat-close, .chat-send {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: white;
+  }
+  .chat-send { background: #2866a4; }
+  .chat-send:hover { background: #102942; }
+  .chat-close:hover { background: #254765; }
+  .chat-close svg, .chat-send svg { width: 20px; height: 20px; }
+  .chat-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1rem;
+    background: #f1f6fa;
+  }
+  .chat-msg { display: grid; gap: .75rem; margin-bottom: .9rem; }
+  .chat-msg--user { justify-items: end; }
+  .chat-bubble {
+    padding: .85rem 1rem;
+    border-radius: 10px 10px 10px 2px;
+    color: #102942;
+    background: white;
+    font-size: 1rem;
+    line-height: 1.48;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    justify-self: start;
+  }
+  .chat-bubble p { margin: 0; }
+  .chat-bubble p + p { margin-top: .5rem; }
+  .chat-msg--user .chat-bubble {
+    justify-self: end;
+    border-radius: 10px 10px 2px;
+    background: #2866a4;
+    color: white;
+  }
+  .chat-links, .chat-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .chat-chips { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-bottom: 1rem; }
+  .chat-chip, .chat-link, .chat-action-btn, .chat-action-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    border: 1px solid #bed1e1;
+    border-radius: 5px;
+    background: white;
+    padding: .45rem .7rem;
+    color: #174b7d;
+    text-decoration: none;
+    font-size: .93rem;
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .chat-action-btn, .chat-chip[data-open-inquiry] { background: #2866a4; color: white; border-color: #2866a4; }
+  .chat-panel :is(.chat-chip, .chat-link, .chat-action-btn, .chat-action-link):hover {
+    background: #102942;
+    color: white;
+  }
+  .chat-form { display: flex; align-items: center; gap: .55rem; padding: .75rem .9rem; }
+  .chat-input {
+    min-width: 0;
+    flex: 1 1 0;
+    min-height: 44px;
+    font-size: 1rem;
+    border: 1px solid #94abba;
+    background: white;
+    color: #102942;
+    padding: .5rem;
+    border-radius: 4px;
+  }
+  .chat-disclaimer { margin: 0; padding: 0 .9rem .85rem; color: #445c72; font-size: .82rem; line-height: 1.35; }
+  .chat-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: no-preference) {
+    .chat-launcher { transition: opacity .2s, background .2s; }
+    .chat-msg { animation: dialogIn .24s ease; }
+  }
+  @media print { .chat-widget { display: none; } }
+  @media (max-height: 520px) {
+    .chat-header { padding: .25rem .8rem; }
+    .chat-subtitle { display: none; }
+    .chat-title { font-size: 1.25rem; }
+    .chat-form { padding-block: .45rem; }
+    .chat-disclaimer { font-size: .78rem; padding-bottom: .5rem; }
+  }
+</style>

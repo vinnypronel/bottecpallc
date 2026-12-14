@@ -1,0 +1,36 @@
+---
+import Interior from './_Interior.astro';
+
+const resources = [
+  ['Track a refund', [
+    ['Federal refund status', 'https://www.irs.gov/refunds'],
+    ['New Jersey refund status', 'https://www.nj.gov/treasury/taxation/checkrefundstatus.shtml'],
+  ]],
+  ['Make a payment', [
+    ['IRS Direct Pay by bank account', 'https://www.irs.gov/payments/direct-pay-with-bank-account'],
+    ['New Jersey tax payments', 'https://www.nj.gov/treasury/taxation/payments-notices.shtml'],
+  ]],
+  ['Find records & programs', [
+    ['IRS individual account', 'https://www.irs.gov/payments/online-account-for-individuals'],
+    ['New Jersey property tax relief', 'https://www.nj.gov/treasury/taxation/relief.shtml'],
+  ]],
+] as const;
+---
+<Interior
+  title="IRS & New Jersey Tax Resources | Botte CPA, LLC"
+  description="Check your tax refund, make a payment or find property tax relief information through official IRS and New Jersey Division of Taxation links."
+  crumb="Resources"
+  heading="IRS & New Jersey tax resources"
+  intro="Check a refund or make a payment directly with the tax agency. These links take you to the official IRS and New Jersey websites."
+  question="Need help finding a resource?"
+>
+  <div class="inside-links">
+    {resources.map(([label, links]) => <section>
+      <h2>{label}</h2>
+      <div>
+        {links.map(([name, url]) => <a href={url}>{name}<span aria-hidden="true">↗</span></a>)}
+      </div>
+    </section>)}
+  </div>
+  <p class="inside-note">Preparing for a visit? Use the <a href="/what-to-bring/">tax document checklist</a> to keep track of the records you’ve gathered.</p>
+</Interior>

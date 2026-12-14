@@ -1,0 +1,396 @@
+---
+---
+<button
+  id="site-search-trigger"
+  class="site-search-trigger"
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="site-search-modal"
+  aria-label="Search site (Ctrl+K)"
+>
+  <svg
+    class="site-search-icon"
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+  </svg>
+  <span class="site-search-label">Search</span>
+  <kbd class="site-search-kbd" aria-hidden="true">Ctrl+K</kbd>
+</button>
+
+<dialog id="site-search-modal" aria-labelledby="site-search-title">
+  <div class="site-search-shell">
+    <div class="site-search-head">
+      <svg
+        class="site-search-head-icon"
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <label id="site-search-title" class="site-search-sr" for="site-search-input">
+        Search Botte CPA pages and services
+      </label>
+      <input
+        id="site-search-input"
+        type="search"
+        placeholder="Search the site"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="true"
+        aria-autocomplete="list"
+        aria-controls="site-search-results"
+      />
+      <button
+        id="site-search-close"
+        class="site-search-close"
+        type="button"
+        aria-label="Close search"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="site-search-body">
+      <ul
+        id="site-search-results"
+        role="listbox"
+        aria-label="Search results"
+        data-lenis-prevent
+      ></ul>
+      <div id="site-search-empty" class="site-search-empty" role="status" hidden>
+        <p>No matching pages found.</p>
+        <span>Try searching for <strong>1040</strong>, <strong>S-Corp</strong>, <strong>checklist</strong>, or <strong>hours</strong>.</span>
+      </div>
+    </div>
+
+    <div class="site-search-foot" aria-hidden="true">
+      <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+      <span><kbd>Enter</kbd> Open</span>
+      <span><kbd>Esc</kbd> Close</span>
+    </div>
+  </div>
+</dialog>
+
+<script src="../search.ts"></script>
+
+<style is:global>
+  .site-search-trigger {
+    margin-inline: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.48rem 0.72rem;
+    border: 1px solid #cddae6;
+    border-radius: 0;
+    background: #fefefe;
+    color: #102942;
+    font-family: var(--sans, system-ui);
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .site-search-trigger:hover,
+  .site-search-trigger:focus-visible {
+    border-color: #2866a4;
+    background: #edf3f8;
+    color: #102942;
+  }
+
+  .site-search-trigger:focus-visible {
+    outline: 3px solid #3089c5;
+    outline-offset: 3px;
+  }
+
+  .site-search-icon {
+    color: #2866a4;
+    flex-shrink: 0;
+  }
+
+  .site-search-kbd {
+    margin-left: 0.2rem;
+    padding: 0.12rem 0.36rem;
+    border: 1px solid #cddae6;
+    border-radius: 3px;
+    background: #edf3f8;
+    color: #475968;
+    font-family: var(--sans, system-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  #site-search-modal {
+    width: min(640px, calc(100vw - 2rem));
+    max-width: 640px;
+    max-height: min(calc(var(--dialog-height, 100dvh) - 2rem), 620px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid #cddae6;
+    border-top: 3px solid #2866a4;
+    border-radius: 8px;
+    background: #fefefe;
+    color: #102942;
+    font-family: var(--sans, system-ui);
+    box-shadow: 0 24px 48px -16px rgba(16, 41, 66, 0.28);
+    overflow: hidden;
+  }
+
+  #site-search-modal::backdrop {
+    background: rgba(16, 41, 66, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  .site-search-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: min(calc(var(--dialog-height, 100dvh) - 2rem), 620px);
+  }
+
+  .site-search-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .site-search-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem .85rem;
+    border-bottom: 1px solid #dce5ed;
+    background: #fefefe;
+  }
+
+  .site-search-head-icon {
+    color: #2866a4;
+    flex-shrink: 0;
+  }
+
+  #site-search-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: #102942;
+    font-family: var(--sans, system-ui);
+    font-size: 1rem;
+    line-height: 1.4;
+    padding: 0.15rem 0;
+    min-height: 44px;
+  }
+
+  #site-search-input::placeholder {
+    color: #475968;
+  }
+
+  #site-search-input:focus {
+    outline: none;
+    box-shadow: 0 2px #2866a4;
+  }
+
+  #site-search-input::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+
+  .site-search-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #cddae6;
+    border-radius: 4px;
+    background: #edf3f8;
+    color: #475968;
+    font-family: var(--sans, system-ui);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .site-search-close:hover,
+  .site-search-close:focus-visible {
+    border-color: #2866a4;
+    color: #102942;
+  }
+
+  .site-search-body {
+    flex: 1 1 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #site-search-results {
+    list-style: none;
+    margin: 0;
+    padding: 0.45rem;
+    overflow-y: auto;
+    max-height: min(56dvh, 440px);
+    overscroll-behavior: contain;
+  }
+
+  #site-search-results li + li {
+    margin-top: 0.2rem;
+  }
+
+  .site-search-item {
+    display: block;
+    cursor: pointer;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.14s ease, border-color 0.14s ease;
+  }
+
+  #site-search-results li.is-active,
+  .site-search-item:hover {
+    background: #edf3f8;
+    border-color: #b9cde0;
+  }
+
+  .site-search-item-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .site-search-item-title {
+    font-family: var(--sans, system-ui);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #102942;
+  }
+
+  #site-search-results li.is-active .site-search-item-title {
+    color: #2866a4;
+  }
+
+  .site-search-item-cat {
+    flex-shrink: 0;
+    color: #2866a4;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .site-search-item-summary {
+    margin: 0.25rem 0 0;
+    font-size: 0.86rem;
+    line-height: 1.4;
+    color: #475968;
+  }
+
+  .site-search-empty {
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: #475968;
+  }
+
+  .site-search-empty p {
+    margin: 0 0 0.35rem;
+    color: #102942;
+    font-weight: 600;
+  }
+
+  .site-search-empty span {
+    font-size: 0.9rem;
+  }
+
+  .site-search-foot {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    padding: 0.55rem 1rem;
+    border-top: 1px solid #dce5ed;
+    background: #edf3f8;
+    color: #475968;
+    font-size: 0.76rem;
+  }
+
+  .site-search-foot kbd {
+    display: inline-block;
+    padding: 0.08rem 0.32rem;
+    margin-right: 0.22rem;
+    border: 1px solid #c5d3df;
+    border-radius: 3px;
+    background: #fefefe;
+    color: #102942;
+    font-family: var(--sans, system-ui);
+    font-size: 0.72rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 760px) {
+    .site-search-kbd,
+    .site-search-foot {
+      display: none;
+    }
+
+    .site-search-trigger {
+      padding: 0.45rem 0.6rem;
+    }
+
+    #site-search-modal {
+      width: calc(100vw - 1.25rem);
+      margin-top: .7rem;
+    }
+
+    .site-search-item-top {
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-search-trigger,
+    .site-search-close,
+    .site-search-item {
+      transition: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .site-search-trigger {
+      padding: 0.5rem;
+    }
+    .site-search-label,
+    .site-search-kbd {
+      display: none;
+    }
+  }
+</style>

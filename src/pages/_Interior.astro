@@ -1,0 +1,65 @@
+---
+import Site from '../layouts/Site.astro';
+import PhoneText from './_PhoneText.astro';
+import '../interior.css';
+
+interface Props {
+  title: string;
+  description: string;
+  crumb: string;
+  heading: string;
+  intro: string;
+  schema?: Record<string, unknown>[];
+  question?: string;
+  action?: string;
+  branch?: 'personal' | 'business' | 'estate' | '';
+  noindex?: boolean;
+}
+
+const { title, description, crumb, heading, intro, schema = [], question,
+  action = 'Start an inquiry', branch = '', noindex } = Astro.props;
+const path = Astro.url.pathname.replace(/\/+$/, '') + '/';
+const crumbs = [
+  { name: 'Home', path: '/' },
+  ...(path.startsWith('/services/') && path !== '/services/' ? [{ name: 'Services', path: '/services/' }] : []),
+  { name: crumb, path },
+];
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(({name, path}, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: new URL(path, Astro.site).href,
+  })),
+};
+---
+<Site title={title} description={description} noindex={noindex} schema={noindex ? [] : [breadcrumb, ...schema]}>
+  <div class="inside">
+    <div class="inside-head">
+      <div class="wrap">
+        <nav aria-label="Breadcrumb">
+          {crumbs.slice(0, -1).map(c => <><a href={c.path}>{c.name}</a><span aria-hidden="true">/</span></>)}
+          <span aria-current="page">{crumb}</span>
+        </nav>
+        <div class="inside-intro">
+          <h1>{heading}</h1>
+          <p><PhoneText text={intro} /></p>
+        </div>
+      </div>
+    </div>
+    <div class="inside-content wrap"><slot /></div>
+    {question && (
+      <section class="inside-contact">
+        <div class="wrap">
+          <h2>{question}</h2>
+          <div>
+            <button class="primary" type="button" data-open-inquiry={branch}>{action}</button>
+            <a href="tel:+17322812700">Call 732-281-2700</a>
+          </div>
+        </div>
+      </section>
+    )}
+  </div>
+</Site>

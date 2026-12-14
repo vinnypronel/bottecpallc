@@ -1,0 +1,35 @@
+---
+import Interior from './_Interior.astro';
+
+const services = [
+  ['individuals', 'Individuals & families', 'Personal tax preparation for you and your household.'],
+  ['business', 'Businesses', 'Business returns, bookkeeping, payroll and sales tax.'],
+  ['trusts-estates', 'Trusts & estates', 'Fiduciary income returns and New Jersey inheritance tax returns.'],
+];
+---
+<Interior
+  title="Tax & Accounting Services in Toms River, NJ | Botte CPA"
+  description="Explore personal and business tax preparation, bookkeeping, payroll, and trust and estate returns at Botte CPA in Toms River, New Jersey."
+  crumb="Services"
+  heading="Tax & accounting services"
+  intro="From filing an individual return to handling an estate, start with the service that fits your situation. Our office is in Toms River, New Jersey."
+  question="Unsure where to begin?"
+>
+  <div class="inside-columns">
+    <div class="inside-directory">
+      {services.map(([slug, label, detail]) => (
+        <a href={`/services/${slug}/`}>
+          <div><h2>{label}</h2><p>{detail}</p></div>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+    <aside class="inside-related">
+      <h2>Client guides</h2>
+      <a href="/services/retirees/">Retirement income <span aria-hidden="true">→</span></a>
+      <a href="/services/contractors/">Self-employment records <span aria-hidden="true">→</span></a>
+      <a href="/services/tax-notices/">IRS & NJ tax notices <span aria-hidden="true">→</span></a>
+      <a href="/what-to-bring/">What to bring <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</Interior>

@@ -1,0 +1,5 @@
+---
+interface Props { text: string }
+const [before, after] = Astro.props.text.split('732-281-2700');
+---
+{before}{after !== undefined && <a href="tel:+17322812700">732-281-2700</a>}{after}

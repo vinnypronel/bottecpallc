@@ -1,0 +1,181 @@
+:root {
+  --font-sans: var(--sans, 'Manrope', system-ui, -apple-system, sans-serif);
+  --font-display: var(--display, 'Lora', Georgia, serif);
+  --ink: #102942;
+  --ink-soft: #44596c;
+  --accent: #24639e;
+  --mist: #edf4f9;
+  --rule: #c3d3df;
+  --paper: #fefefe;
+  --section-space: clamp(3.25rem, 6.6vw, 6.5rem);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.65 var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button,
+a,
+input,
+textarea,
+select,
+summary {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid #3089c5;
+  outline-offset: 4px;
+}
+.skip {
+  position: absolute;
+  left: -200vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: white;
+  padding: 1rem;
+  z-index: 2;
+}
+.wrap {
+  width: min(1190px, 89%);
+  margin: auto;
+}
+.primary,
+.secondary-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 48px;
+  padding: 0.82rem 1.35rem;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.22s,
+    border-color 0.22s,
+    color 0.22s;
+}
+.primary {
+  background: var(--accent);
+  color: white;
+}
+.secondary-btn {
+  background: var(--paper);
+  color: var(--accent);
+}
+.primary:is(:hover, :focus-visible) {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.secondary-btn:is(:hover, :focus-visible) {
+  background: var(--mist);
+}
+.call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0.7rem 1.25rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.25;
+  transition: background 0.22s;
+}
+.call:hover {
+  background: var(--accent);
+}
+.eyebrow {
+  font-size: 0.77rem;
+  letter-spacing: 0.155em;
+  text-transform: uppercase;
+  font-weight: 650;
+  margin: 0 0 1.15rem;
+  color: var(--accent);
+}
+h1,
+h2,
+h3,
+.bio {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-wrap: balance;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+h1 {
+  font-size: clamp(2.45rem, 5.4vw, 5.2rem);
+}
+h2 {
+  font-size: clamp(2.3rem, 4vw, 3.8rem);
+}
+h3 {
+  font-size: clamp(1.65rem, 2.3vw, 2.1rem);
+}
+.lead {
+  font-size: clamp(1.03rem, 1.35vw, 1.22rem);
+  color: var(--ink-soft);
+  max-width: 42rem;
+  margin: 1.4rem 0 1.6rem;
+  text-wrap: pretty;
+}
+input {
+  accent-color: var(--accent);
+}
+.back {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  padding: 0.6rem;
+  text-decoration: underline;
+}
+#inquiry .choices button {
+  text-align: left;
+}
+#inquiry .field {
+  min-width: 0;
+}
+#inquiry .field input,
+#inquiry .field textarea {
+  width: 100%;
+}

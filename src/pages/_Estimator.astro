@@ -1,0 +1,227 @@
+---
+// Dormant until tax year, assumptions and methodology have been reviewed by the firm.
+---
+<div class="estimator-card" aria-labelledby="estimator-heading">
+        <div class="estimator-intro">
+          <p class="eyebrow">Quick planning tool</p>
+          <h2 id="estimator-heading">Quarterly estimated tax &amp; effective rate estimator</h2>
+          <p class="hint">Get a rough ballpark of combined federal, self-employment, and New Jersey income tax to plan quarterly payments.</p>
+        </div>
+
+        <form id="tax-estimator-form" class="estimator-grid">
+          <label class="field">
+            <span>Filing status</span>
+            <select id="est-status" name="status">
+              <option value="single">Single</option>
+              <option value="mfj">Married Filing Jointly</option>
+              <option value="hoh">Head of Household</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Estimated annual net income ($)</span>
+            <input id="est-income" name="income" type="number" min="0" step="500" value="95000" />
+          </label>
+
+          <label class="field">
+            <span>Already withheld or paid this year ($)</span>
+            <input id="est-paid" name="paid" type="number" min="0" step="100" value="0" />
+          </label>
+
+          <label class="check-field">
+            <input id="est-se" name="selfEmployed" type="checkbox" checked />
+            <span>Include self-employment tax (1099 / Schedule C)</span>
+          </label>
+        </form>
+
+        <div class="estimator-results" aria-live="polite">
+          <div>
+            <span>Est. Federal + SE Tax</span>
+            <strong id="res-fed">$0</strong>
+          </div>
+          <div>
+            <span>Est. NJ Income Tax</span>
+            <strong id="res-nj">$0</strong>
+          </div>
+          <div>
+            <span>Est. Effective Total Rate</span>
+            <strong id="res-rate">0.0%</strong>
+          </div>
+          <div class="highlight-result">
+            <span>Suggested Quarterly Payment</span>
+            <strong id="res-quarterly">$0 / qtr</strong>
+          </div>
+        </div>
+
+        <p class="estimator-disclaimer">
+          <strong>Disclaimer:</strong> This calculator provides a simplified estimate for rough planning purposes only and is not tax advice. Actual tax liability depends on itemized deductions, tax credits, retirement contributions, QBI deductions, and New Jersey exclusions. Contact Botte CPA, LLC for a personalized projection.
+        </p>
+      </div>
+<style is:global>
+    .estimator-card {
+      margin-top: 3.5rem;
+      background: #f2f6f8;
+      border: 1px solid #cddae6;
+      border-top: 3px solid #2866a4;
+      border-radius: 8px;
+      padding: 2rem;
+    }
+    .estimator-intro h2 {
+      font-size: clamp(1.7rem, 2.6vw, 2.25rem);
+      margin-bottom: .4rem;
+    }
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem 1.5rem;
+      margin-top: 1.25rem;
+      align-items: end;
+    }
+    .estimator-grid .field select,
+    .estimator-grid .field input {
+      width: 100%;
+      padding: .55rem .65rem;
+      border: 1px solid #9eabb6;
+      border-radius: 4px;
+      background: #fff;
+      font: inherit;
+    }
+    .check-field {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      padding: .55rem 0;
+      font-weight: 500;
+      color: #102942;
+      cursor: pointer;
+    }
+    .check-field input {
+      width: 17px;
+      height: 17px;
+      accent-color: #2866a4;
+    }
+    .estimator-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #c5d3df;
+    }
+    .estimator-results > div {
+      background: #fefefe;
+      border: 1px solid #d0dde8;
+      border-radius: 6px;
+      padding: .9rem 1rem;
+    }
+    .estimator-results span {
+      display: block;
+      font-size: .82rem;
+      color: #52606c;
+      margin-bottom: .25rem;
+    }
+    .estimator-results strong {
+      font-size: 1.3rem;
+      color: #102942;
+    }
+    .estimator-results .highlight-result {
+      border-color: #2866a4;
+      background: #edf3f8;
+    }
+    .estimator-results .highlight-result strong {
+      color: #2866a4;
+    }
+    .estimator-disclaimer {
+      margin: 1.25rem 0 0;
+      font-size: .85rem;
+      color: #52606c;
+    }
+  </style>
+
+  <script>
+    const initEstimator = () => {
+      const form = document.getElementById('tax-estimator-form');
+      if (!form) return;
+
+      const statusEl = document.getElementById('est-status') as HTMLSelectElement | null;
+      const incomeEl = document.getElementById('est-income') as HTMLInputElement | null;
+      const paidEl = document.getElementById('est-paid') as HTMLInputElement | null;
+      const seEl = document.getElementById('est-se') as HTMLInputElement | null;
+
+      const resFed = document.getElementById('res-fed');
+      const resNj = document.getElementById('res-nj');
+      const resRate = document.getElementById('res-rate');
+      const resQtr = document.getElementById('res-quarterly');
+
+      if (!statusEl || !incomeEl || !paidEl || !seEl || !resFed || !resNj || !resRate || !resQtr) return;
+
+      const fmt = (n: number) =>
+        '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
+
+      const calcBrackets = (taxable: number, brackets: [number, number][]) => {
+        let tax = 0;
+        let prev = 0;
+        for (const [cap, rate] of brackets) {
+          if (taxable <= prev) break;
+          const slice = Math.min(taxable, cap) - prev;
+          tax += slice * rate;
+          prev = cap;
+        }
+        return tax;
+      };
+
+      const compute = () => {
+        const status = statusEl.value;
+        const income = Math.max(0, Number(incomeEl.value) || 0);
+        const paid = Math.max(0, Number(paidEl.value) || 0);
+        const isSE = seEl.checked;
+
+        // Simplified SE tax (15.3% on 92.35% of net SE income, SS portion capped ~$176,100)
+        let seTax = 0;
+        if (isSE && income > 400) {
+          const seBase = income * 0.9235;
+          const ssTax = Math.min(seBase, 176100) * 0.124;
+          const medTax = seBase * 0.029;
+          seTax = ssTax + medTax;
+        }
+
+        const stdDed = status === 'mfj' ? 30000 : status === 'hoh' ? 22500 : 15000;
+        const agi = Math.max(0, income - seTax * 0.5);
+        const fedTaxable = Math.max(0, agi - stdDed);
+
+        const fedBrackets: Record<string, [number, number][]> = {
+          single: [[11925, 0.10], [48475, 0.12], [103350, 0.22], [197300, 0.24], [250525, 0.32], [626350, 0.35], [Infinity, 0.37]],
+          mfj: [[23850, 0.10], [96950, 0.12], [206700, 0.22], [394600, 0.24], [501050, 0.32], [751600, 0.35], [Infinity, 0.37]],
+          hoh: [[17000, 0.10], [64850, 0.12], [103350, 0.22], [197300, 0.24], [250500, 0.32], [626350, 0.35], [Infinity, 0.37]]
+        };
+
+        const fedIncomeTax = calcBrackets(fedTaxable, fedBrackets[status] || fedBrackets.single);
+        const totalFed = fedIncomeTax + seTax;
+
+        // Simplified NJ brackets
+        const njExemption = status === 'mfj' ? 2000 : 1000;
+        const njTaxable = Math.max(0, income - njExemption);
+        const njBrackets: [number, number][] = status === 'mfj'
+          ? [[20000, 0.014], [50000, 0.0175], [70000, 0.0245], [80000, 0.035], [150000, 0.05525], [500000, 0.0637], [Infinity, 0.0897]]
+          : [[20000, 0.014], [35000, 0.0175], [40000, 0.035], [75000, 0.05525], [500000, 0.0637], [Infinity, 0.0897]];
+
+        const njTax = calcBrackets(njTaxable, njBrackets);
+        const totalTax = totalFed + njTax;
+        const effRate = income > 0 ? (totalTax / income) * 100 : 0;
+        const remaining = Math.max(0, totalTax - paid);
+        const quarterly = remaining / 4;
+
+        resFed.textContent = fmt(totalFed);
+        resNj.textContent = fmt(njTax);
+        resRate.textContent = `${effRate.toFixed(1)}%`;
+        resQtr.textContent = `${fmt(quarterly)} / qtr`;
+      };
+
+      form.addEventListener('input', compute);
+      form.addEventListener('change', compute);
+      compute();
+    };
+
+    document.addEventListener('astro:page-load', initEstimator);
+    initEstimator();
+  </script>

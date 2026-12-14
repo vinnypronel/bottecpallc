@@ -1,0 +1,158 @@
+<dialog id="after-hours-modal" class="after-hours-dialog" aria-labelledby="after-hours-title" data-lenis-prevent>
+  <div class="after-hours-card">
+    <div class="after-hours-header">
+      <h2 id="after-hours-title" class="after-hours-title">Outside regular hours</h2>
+      <button type="button" class="after-hours-close" data-close-after-hours aria-label="Close notice">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="after-hours-body">
+      <p id="after-hours-msg">
+        It’s outside our regular hours. Would you like to call <strong>732-281-2700</strong> now?
+      </p>
+      <p class="after-hours-schedule">
+        <strong>Regular hours:</strong> Mon–Fri · 8:30 am–4:30 pm<br />
+        Please call to confirm seasonal hours.
+      </p>
+      <div class="after-hours-actions">
+        <a id="after-hours-confirm" class="call" href="tel:+17322812700" data-confirm-call>
+          <svg class="phone-ring-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Call anyway</span>
+        </a>
+        <button type="button" class="primary" data-open-inquiry>Start an inquiry instead</button>
+        <button type="button" class="back" data-close-after-hours>Cancel</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  // Re-query the current page because Astro replaces these dialogs on navigation.
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const dialog = document.querySelector<HTMLDialogElement>('#after-hours-modal');
+    if (!dialog) return;
+    if (event.target === dialog || event.target.closest('[data-close-after-hours], [data-confirm-call]')) {
+      dialog.close();
+      return;
+    }
+    if (event.defaultPrevented || !event.target.closest('a[href="tel:+17322812700"]')) return;
+    const now = new Date();
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
+    }).formatToParts(now);
+    const get = (type: string) => parts.find(p => p.type === type)?.value;
+    const mins = Number(get('hour')) * 60 + Number(get('minute'));
+    const weekend = ['Sat', 'Sun'].includes(get('weekday') ?? '');
+    if (!weekend && mins >= 8 * 60 + 30 && mins < 16 * 60 + 30) return;
+    event.preventDefault();
+    const localTime = now.toLocaleTimeString('en-US', {
+      timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit',
+    });
+    dialog.querySelector('#after-hours-msg')!.textContent =
+      'It’s ' + localTime + ' in Toms River, outside our regular hours. Would you like to call 732-281-2700?';
+    dialog.showModal();
+  });
+</script>
+
+<style is:global>
+  .after-hours-dialog {
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    width: min(500px, calc(100vw - 28px));
+    max-width: none;
+    background: transparent;
+    color: #102942;
+    box-shadow: 0 24px 60px -12px rgba(16, 41, 66, 0.35);
+    margin: auto;
+  }
+
+  .after-hours-dialog::backdrop {
+    background: rgba(16, 41, 66, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  .after-hours-card {
+    background: #fefefe;
+    border: 1px solid #cddae6;
+    border-top: 4px solid #2866a4;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .after-hours-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.25rem;
+    background: #edf3f8;
+    border-bottom: 1px solid #d5e1ec;
+  }
+
+  .after-hours-title {
+    margin: 0;
+    font-family: var(--display, Georgia, serif);
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: #102942;
+  }
+
+  .after-hours-close {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #cddae6;
+    border-radius: 0;
+    background: #fefefe;
+    color: #102942;
+    cursor: pointer;
+  }
+
+  .after-hours-close:hover,
+  .after-hours-close:focus-visible {
+    border-color: #2866a4;
+    color: #2866a4;
+  }
+
+  .after-hours-body {
+    padding: 1.25rem;
+  }
+
+  .after-hours-body p {
+    margin: 0 0 0.9rem;
+    line-height: 1.5;
+  }
+
+  .after-hours-schedule {
+    padding: 0.75rem 0.9rem;
+    border-radius: 6px;
+    background: #f4f7fa;
+    border: 1px solid #d5e0ea;
+    font-size: 0.9rem;
+    color: #475968;
+  }
+
+  .after-hours-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+  }
+  .after-hours-actions .call, .after-hours-actions .primary {
+    justify-content: center;
+    width: 100%;
+    min-height: 48px;
+    text-align: center;
+  }
+  .after-hours-actions .back {
+    margin: 0 auto;
+  }
+</style>
