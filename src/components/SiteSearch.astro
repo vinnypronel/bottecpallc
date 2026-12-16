@@ -6,7 +6,7 @@
   type="button"
   aria-haspopup="dialog"
   aria-controls="site-search-modal"
-  aria-label="Search site (Ctrl+K)"
+  aria-keyshortcuts="Control+k Meta+k"
 >
   <svg
     class="site-search-icon"
@@ -23,8 +23,7 @@
     <circle cx="11" cy="11" r="8"></circle>
     <path d="m21 21-4.3-4.3"></path>
   </svg>
-  <span class="site-search-label">Search</span>
-  <kbd class="site-search-kbd" aria-hidden="true">Ctrl+K</kbd>
+  <span>Search the site</span>
 </button>
 
 <dialog id="site-search-modal" aria-labelledby="site-search-title">
@@ -96,7 +95,7 @@
 
 <style is:global>
   .site-search-trigger {
-    margin-inline: 0;
+    margin-inline: auto;
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
@@ -128,19 +127,6 @@
   .site-search-icon {
     color: #2866a4;
     flex-shrink: 0;
-  }
-
-  .site-search-kbd {
-    margin-left: 0.2rem;
-    padding: 0.12rem 0.36rem;
-    border: 1px solid #cddae6;
-    border-radius: 3px;
-    background: #edf3f8;
-    color: #475968;
-    font-family: var(--sans, system-ui);
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.1;
   }
 
   #site-search-modal {
@@ -357,7 +343,6 @@
   }
 
   @media (max-width: 760px) {
-    .site-search-kbd,
     .site-search-foot {
       display: none;
     }
@@ -382,15 +367,6 @@
     .site-search-close,
     .site-search-item {
       transition: none;
-    }
-  }
-  @media (max-width: 640px) {
-    .site-search-trigger {
-      padding: 0.5rem;
-    }
-    .site-search-label,
-    .site-search-kbd {
-      display: none;
     }
   }
 </style>

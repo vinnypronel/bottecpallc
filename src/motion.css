@@ -55,7 +55,6 @@ html .skip:focus {
   height: auto;
 }
 .bar nav {
-  margin-left: auto;
   gap: clamp(16px, 2.2vw, 36px);
   font-weight: 500;
 }
