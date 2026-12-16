@@ -51,7 +51,13 @@
   align-items: center;
   padding-block: clamp(2.6rem,5.2vw,5rem);
 }
+.home-intro { container-type: inline-size; }
 .home-intro .eyebrow { margin-bottom: clamp(1.3rem,2.2vw,2rem); }
+.home-intro .coverage::before { content: " · "; }
+@container (max-width: 32rem) {
+  .home-intro .coverage { display: block; }
+  .home-intro .coverage::before { content: none; }
+}
 .home-intro h1 {
   font: 400 clamp(2.75rem, 5.68vw, 4.8rem)/1.045 var(--font-display);
   letter-spacing: -.035em;

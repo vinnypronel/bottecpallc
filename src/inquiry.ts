@@ -45,6 +45,7 @@ function initInquiry() {
   const name = contact.querySelector<HTMLInputElement>('[name=name]')!;
   const address = contact.querySelector<HTMLInputElement>('[name=contact]')!;
   const note = contact.querySelector('textarea')!;
+  const preference = contact.querySelector<HTMLSelectElement>('[name=preference]')!;
   let topic = '';
   let method = 'email';
   const values: Record<string, string> = { email: '', phone: '' };
@@ -167,6 +168,7 @@ function initInquiry() {
       ['Name', name.value],
       ['Service', new FormData(services).getAll('service').join(', ') || topics[topic]],
       [method === 'phone' ? 'Call' : 'Email', address.value],
+      ['Meeting preference', preference.value],
       ['Note', note.value],
     ];
     for (const [label, value] of fields) {
