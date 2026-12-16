@@ -113,6 +113,7 @@ function initInquiry() {
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     trigger.closest('dialog')?.close();
+    document.querySelector<HTMLDialogElement>('#mobile-menu[open]')?.close();
     openInquiry(trigger.dataset.start || trigger.dataset.openInquiry || pageTopic());
   }, { capture: true });
 

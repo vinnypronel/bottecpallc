@@ -1,4 +1,3 @@
-import { navigate } from 'astro:transitions/client';
 import { SEARCH_ITEMS, type SearchItem } from './data/search-index';
 
 interface ScoredItem {
@@ -102,7 +101,7 @@ function createResultElement(item: SearchItem, index: number, isActive: boolean)
   return li;
 }
 
-document.addEventListener('astro:page-load', () => {
+function initSearch() {
   const trigger = document.querySelector<HTMLButtonElement>('#site-search-trigger');
   const dialog = document.querySelector<HTMLDialogElement>('#site-search-modal');
   const input = document.querySelector<HTMLInputElement>('#site-search-input');
@@ -112,8 +111,7 @@ document.addEventListener('astro:page-load', () => {
 
   if (!trigger || !dialog || !input || !resultsList || !emptyState || !closeBtn) return;
 
-  const events = new AbortController();
-  const opts = { signal: events.signal };
+
 
   let currentResults: SearchItem[] = SEARCH_ITEMS;
   let activeIndex = 0;
@@ -180,8 +178,9 @@ document.addEventListener('astro:page-load', () => {
     }
   }
 
-  trigger.addEventListener('click', openModal, opts);
-  closeBtn.addEventListener('click', closeModal, opts);
+  trigger.addEventListener('click', openModal);
+  document.querySelector('#menu-search')?.addEventListener('click', openModal);
+  closeBtn.addEventListener('click', closeModal);
 
   dialog.addEventListener(
     'click',
@@ -189,9 +188,7 @@ document.addEventListener('astro:page-load', () => {
       if (event.target === dialog) {
         closeModal();
       }
-    },
-    opts
-  );
+    });
 
   dialog.addEventListener(
     'close',
@@ -199,17 +196,13 @@ document.addEventListener('astro:page-load', () => {
       const menuSearch = document.querySelector<HTMLButtonElement>('.menu-open #menu-search');
       if (!document.querySelector('dialog[open]:not(#mobile-menu)')) (menuSearch ?? trigger).focus({ preventScroll: true });
       input.value = '';
-    },
-    opts
-  );
+    });
 
   input.addEventListener(
     'input',
     () => {
       renderResults(input.value);
-    },
-    opts
-  );
+    });
 
   input.addEventListener(
     'keydown',
@@ -231,9 +224,7 @@ document.addEventListener('astro:page-load', () => {
         event.preventDefault();
         resultsList.querySelector<HTMLElement>('li.is-active')?.click();
       }
-    },
-    opts
-  );
+    });
 
   resultsList.addEventListener(
     'mousemove',
@@ -245,9 +236,7 @@ document.addEventListener('astro:page-load', () => {
       if (idx !== -1 && idx !== activeIndex) {
         updateActive(idx, false);
       }
-    },
-    opts
-  );
+    });
 
   resultsList.addEventListener(
     'click',
@@ -256,10 +245,8 @@ document.addEventListener('astro:page-load', () => {
       if (event.defaultPrevented || !option?.dataset.url) return;
       closeModal();
       document.querySelector<HTMLDialogElement>('#mobile-menu[open]')?.close();
-      void navigate(option.dataset.url);
-    },
-    opts
-  );
+      window.location.assign(option.dataset.url);
+    });
 
   document.addEventListener(
     'keydown',
@@ -272,16 +259,8 @@ document.addEventListener('astro:page-load', () => {
           openModal();
         }
       }
-    },
-    opts
-  );
+    });
 
-  document.addEventListener(
-    'astro:before-swap',
-    () => {
-      if (dialog.open) dialog.close();
-      events.abort();
-    },
-    { once: true }
-  );
-});
+}
+
+initSearch();

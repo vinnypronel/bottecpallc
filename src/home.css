@@ -180,6 +180,23 @@
 }
 .home-service-list h3 { margin-bottom: .55rem; }
 .home .home-service-list p { margin: .15rem 0; }
+.service-details {
+  display: grid;
+  gap: .28rem;
+  margin: .85rem 0 .35rem;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.service-details li { display: flex; gap: .7rem; }
+.service-details li::before {
+  content: "";
+  flex: 0 0 .8rem;
+  height: 1px;
+  margin-top: .75em;
+  background: var(--home-blue);
+}
 .home-bio {
   background: var(--ink);
   color: white;

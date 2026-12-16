@@ -1,0 +1,48 @@
+---
+import Interior from './_Interior.astro';
+import PhoneText from './_PhoneText.astro';
+import { questions } from '../data/faq';
+const schema = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': new URL('/faq/#page', Astro.site).href,
+  mainEntity: questions.map(({question, answer}) => ({
+    '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: answer },
+  })),
+}];
+---
+<Interior
+  title="Appointments, Fees & Documents | Botte CPA FAQ"
+  description="Answers about working remotely with Botte CPA, scheduling a visit, requesting a quote and sharing tax documents."
+  crumb="FAQ"
+  heading="Frequently asked questions"
+  intro="Planning your first appointment? Here’s how to get started, whether you’re visiting the office or working with us remotely."
+  question="Still have a question?"
+  schema={schema}
+>
+  <div class="inside-columns">
+    <div class="inside-faq">
+      {questions.map(({id, question, answer}) => <details id={id}>
+        <summary>{question}</summary>
+        <p><PhoneText text={answer} /></p>
+        {id === 'documents' && <a href="/what-to-bring/">Open the checklist</a>}
+      </details>)}
+    </div>
+    <aside class="inside-related">
+      <h2>Quick links</h2>
+      <a href="/#services">Explore services <span aria-hidden="true">→</span></a>
+      <a href="/contact/">Office hours &amp; directions <span aria-hidden="true">→</span></a>
+    </aside>
+  </div>
+</Interior>
+<script>
+  function revealAnswer() {
+    const entry = document.getElementById(location.hash.slice(1));
+    if (entry instanceof HTMLDetailsElement) {
+      entry.open = true;
+      entry.scrollIntoView({block:'start'});
+    }
+  }
+  revealAnswer();
+  window.addEventListener('hashchange', revealAnswer);
+</script>

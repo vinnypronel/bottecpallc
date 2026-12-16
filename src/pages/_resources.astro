@@ -17,20 +17,32 @@ const resources = [
 ] as const;
 ---
 <Interior
-  title="IRS & New Jersey Tax Resources | Botte CPA, LLC"
-  description="Check your tax refund, make a payment or find property tax relief information through official IRS and New Jersey Division of Taxation links."
+  title="Client Resources | Tax Checklist, FAQs & Official Links | Botte CPA"
+  description="Prepare for your appointment, find answers about remote service and fees, or visit official IRS and New Jersey refund and payment pages."
   crumb="Resources"
-  heading="IRS & New Jersey tax resources"
-  intro="Check a refund or make a payment directly with the tax agency. These links take you to the official IRS and New Jersey websites."
+  heading="Client resources"
+  intro="Get ready for your appointment, check a refund or find the right agency to pay a balance."
   question="Need help finding a resource?"
 >
+  <nav class="resource-tools" aria-label="Appointment preparation">
+    <a href="/what-to-bring/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 2h6v4H9zM8 13l3 3 5-6"/></svg>
+      <div><h2>Document checklist</h2><p>Check off what you have and print a copy for your records.</p></div>
+      <span aria-hidden="true">→</span>
+    </a>
+    <a href="/faq/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-1l-5 1 1-5a9 9 0 1 1 17-4Z M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3M12 17h.01"/></svg>
+      <div><h2>Frequently asked questions</h2><p>Find answers about remote service, fees and first appointments.</p></div>
+      <span aria-hidden="true">→</span>
+    </a>
+  </nav>
+  <p class="resource-label">Official IRS &amp; New Jersey links</p>
   <div class="inside-links">
-    {resources.map(([label, links]) => <section>
+    {resources.map(([label, links],i) => <section id={['refunds','payments','records'][i]}>
       <h2>{label}</h2>
       <div>
         {links.map(([name, url]) => <a href={url}>{name}<span aria-hidden="true">↗</span></a>)}
       </div>
     </section>)}
   </div>
-  <p class="inside-note">Preparing for a visit? Use the <a href="/what-to-bring/">tax document checklist</a> to keep track of the records you’ve gathered.</p>
 </Interior>

@@ -2,6 +2,7 @@
 import CallButton from '../components/CallButton.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import AfterHoursModal from '../components/AfterHoursModal.astro';
+import SiteSearch from '../components/SiteSearch.astro';
 import '../motion.css';
 
 interface Props {
@@ -23,10 +24,13 @@ const shareOrigin = import.meta.env.DEV ? Astro.url.origin : preview ? demoOrigi
 const shareImage = new URL('/media/botte-share.jpg?v=2', shareOrigin).href;
 const imageAlt = 'Nicholas Botte Jr, CPA, owner of Botte CPA, LLC in Toms River, New Jersey.';
 const navigation = [
+  {name: 'Home', href: '/'},
   {name: 'Services', href: '/#services'},
-  {name: 'About', mobile: 'Meet Nicholas', href: '/#firm'},
-  {name: 'Office & Contact', href: '/#office'}
+  {name: 'About', href: '/about/'},
+  {name: 'FAQ', href: '/faq/'},
+  {name: 'Contact', href: '/contact/'}
 ];
+const active = (href: string) => path === href ? 'page' : undefined;
 const firm = { '@id':site+'/#firm' };
 const person = { '@id':site+'/#nicholas' };
 const website = { '@id':site+'/#website' };
@@ -41,10 +45,10 @@ const jsonLd = {
         addressLocality:'Toms River',addressRegion:'NJ',postalCode:'08753',addressCountry:'US'},
       openingHoursSpecification:{'@type':'OpeningHoursSpecification',
         dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'], opens:'08:30', closes:'16:30'} },
-    { ...person, '@type':'Person', name:'Nicholas Botte Jr', jobTitle:'CPA, Owner', url:site+'/#firm', image:site+'/media/nick.webp', worksFor:firm },
+    { ...person, '@type':'Person', name:'Nicholas Botte Jr', jobTitle:'CPA, Owner', url:site+'/about/', image:site+'/media/nick.webp', worksFor:firm },
     { ...website, '@type':'WebSite', name:'Botte CPA, LLC', url:site+'/', publisher:firm },
     { '@type':'WebPage','@id':canonical+'#page', url:canonical, name:title, description, isPartOf:website,
-      about:firm },
+      about:path === '/about/' ? person : firm },
     ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])
   ]
 };
@@ -90,8 +94,9 @@ const jsonLd = {
     <div class="bar wrap">
       <a href="/" aria-label="Botte CPA home"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212"/></a>
       <nav aria-label="Main navigation">
-        {navigation.map(item => <a href={item.href}>{item.name}</a>)}
+        {navigation.map(item => <a href={item.href} aria-current={active(item.href)}>{item.name}</a>)}
       </nav>
+      <SiteSearch />
       <button id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
@@ -101,9 +106,12 @@ const jsonLd = {
         <a href="/"><img class="logo" width="600" height="212" src="/media/botte-transparent.webp" alt="Botte CPA home"/></a>
         <button type="button" aria-label="Close menu" id="menu-close" autofocus>×</button>
       </div>
+      <button id="menu-search" type="button" aria-haspopup="dialog" aria-controls="site-search-modal">
+        <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+        Search the site
+      </button>
       <nav aria-label="Mobile navigation">
-        <a href="/">Home</a>
-        {navigation.map(item => <a href={item.href}>{item.mobile ?? item.name}</a>)}
+        {navigation.map(item => <a href={item.href} aria-current={active(item.href)}>{item.name}</a>)}
       </nav>
       <div class="menu-contact">
         <button type="button" class="primary" data-open-inquiry>Start an inquiry</button>
@@ -117,8 +125,23 @@ const jsonLd = {
   </aside>
   <footer class="site-footer">
     <div class="wrap">
+      <div class="footer-directory">
+        <div>
+          <a href="/"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC home" width="600" height="212" loading="lazy"/></a>
+          <address>44 Washington Street, Suite 106<br/>Toms River, NJ 08753</address>
+        </div>
+        <nav aria-label="Firm">
+          <h2>Our firm</h2>
+          <a href="/#services">Services</a>
+          <a href="/about/">Meet Nicholas</a>
+        </nav>
+        <nav aria-label="Help">
+          <h2>Get in touch</h2>
+          <a href="/contact/">Office &amp; contact</a>
+          <a href="/faq/">Frequently asked questions</a>
+        </nav>
+      </div>
       <div class="legal">
-        <a href="/"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC home" width="600" height="212" loading="lazy"/></a>
         <span>© {new Date().getFullYear()} Botte CPA, LLC</span><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a></div>
     </div>
   </footer>

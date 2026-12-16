@@ -8,7 +8,7 @@ const sections = [
     title: 'You & your household',
     items: [
       'Photo ID for you and your spouse, if filing jointly',
-      'Last year’s federal and New Jersey returns',
+      'Last year’s federal and state returns',
       'IRS Identity Protection PIN letter, if issued',
       'Dependent information and childcare provider records',
       'Direct deposit details, if needed, to bring in person',
@@ -86,7 +86,7 @@ const total = sections.reduce((sum, group) => sum + group.items.length, 0);
         </section>
       ))}
     </div>
-    <p class="inside-note">Keep tax IDs, banking details and documents out of email and chat. <a href="/office/">Call the office</a> to arrange how to share your records.</p>
+    <p class="inside-note">Keep tax IDs, banking details and documents out of email and the inquiry form. <a href="tel:+17322812700">Call the office</a> to arrange how to share your records.</p>
     <p class="checklist-source">See also <a href="https://www.irs.gov/filing/gather-your-documents">the IRS guide to gathering tax documents</a>.</p>
   </div>
 </Interior>
@@ -171,7 +171,7 @@ const total = sections.reduce((sum, group) => sum + group.items.length, 0);
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  function initChecklist() {
     const panel = document.querySelector<HTMLElement>('.checklist');
     if (!panel || panel.dataset.ready) return;
     panel.dataset.ready = 'true';
@@ -207,5 +207,6 @@ const total = sections.reduce((sum, group) => sum + group.items.length, 0);
       panel.dispatchEvent(new Event('change'));
     });
     panel.querySelector('#checklist-print')!.addEventListener('click', () => window.print());
-  });
+  }
+  initChecklist();
 </script>

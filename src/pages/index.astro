@@ -5,20 +5,26 @@ import "../home.css";
 const services = [
   {
     name: "Individuals & families",
+    id: "individuals",
     branch: "personal",
     text: "Federal and state income tax returns for individuals and families.",
+    items: ["Wages and self-employment income", "Interest, dividends and investments", "Pensions and retirement distributions"],
     action: "Inquire about individual taxes",
   },
   {
     name: "Small businesses",
+    id: "business",
     branch: "business",
-    text: "Business tax preparation, bookkeeping, payroll and sales tax filings.",
+    text: "Year-round accounting and tax support for small business owners.",
+    items: ["Business tax returns", "Bookkeeping and payroll", "Sales tax filings"],
     action: "Inquire about business services",
   },
   {
     name: "Trusts & estates",
+    id: "estates",
     branch: "estate",
-    text: "Fiduciary income tax returns and New Jersey inheritance tax returns for trustees and executors.",
+    text: "Help for trustees and executors with tax filings after a death or during trust administration.",
+    items: ["Trust income tax returns", "Estate income tax returns", "New Jersey inheritance tax returns"],
     action: "Inquire about trusts and estates",
   },
 ];
@@ -72,12 +78,15 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
         <h2 id="services-title">Tax preparation &amp;&nbsp;accounting</h2>
       </div>
       <div class="home-service-list">
-        {services.map(({ name, branch, text, action }, index) => (
-          <article>
+        {services.map(({ id, name, branch, text, items, action }, index) => (
+          <article id={id}>
             <span class="home-number" aria-hidden="true">0{index + 1}</span>
             <div>
               <h3>{name}</h3>
               <p>{text}</p>
+              <ul class="service-details">
+                {items.map(item => <li>{item}</li>)}
+              </ul>
               <button type="button" class="home-link" data-start={branch}>{action}</button>
             </div>
           </article>
@@ -90,7 +99,8 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
         <h2 id="firm-title">Meet Nicholas Botte Jr</h2>
         <div>
           <p>As the owner of Botte CPA, LLC, Nicholas works with individuals, families, and businesses across the country.</p>
-          <p>He attended Rutgers Business School and previously worked at EisnerAmper. Today, he serves clients both remotely and in person at his Toms River office.</p>
+          <p>Meet in person at his Toms River office or work with him remotely from anywhere in the United States.</p>
+          <a class="home-link" href="/about/">More about Nicholas <span aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
