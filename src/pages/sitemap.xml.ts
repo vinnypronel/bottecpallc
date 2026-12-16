@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 
 // Only static page routes belong here. Keep drafts, partials and error pages out.
-const paths = Object.keys(import.meta.glob(['./**/*.astro', '!./**/_*.astro', '!./404.astro']))
+const paths = Object.keys(import.meta.glob(['./**/*.astro', '!./**/_*.astro', '!./_*/**', '!./404.astro']))
   .map(file => file.slice(1).replace(/(index)?\.astro$/, '/').replace(/\/+/g, '/'))
   .sort();
 

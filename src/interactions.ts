@@ -1,15 +1,12 @@
 // Native scrolling preserves pinch zoom, browser scroll restoration and touch momentum.
-document.addEventListener('astro:page-load', () => {
+function initNavigation() {
   const root = document.documentElement;
-  const controller = new AbortController();
-  const { signal } = controller;
   const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
   const toggle = document.querySelector<HTMLButtonElement>('#menu-toggle')!;
-  const desktop = document.querySelector<HTMLElement>('.bar nav')!;
   const mobile = matchMedia('(max-width: 64em)');
   const bar = document.querySelector<HTMLElement>('.quick-actions')!;
-  const landmark = document.querySelector<HTMLElement>('.hero-actions, .inside-head');
-  const footer = document.querySelector('.inside-contact, .home-closing, footer.site-footer')!;
+  const landmark = document.querySelector<HTMLElement>('.hero-actions');
+  const footer = document.querySelector('footer.site-footer')!;
   const header = document.querySelector('.masthead')!;
   let menuCloseTimer: number | undefined;
 
@@ -36,53 +33,20 @@ document.addEventListener('astro:page-load', () => {
       menu.showModal();
       menu.scrollTop = 0;
     },
-    { signal },
   );
   menu.addEventListener('close', () => {
     window.clearTimeout(menuCloseTimer);
     menu.classList.remove('is-closing');
     toggle.setAttribute('aria-expanded', 'false');
     root.classList.remove('menu-open');
-  }, { signal });
-  menu.querySelector('#menu-close')!.addEventListener('click', closeMenu, { signal });
-  menu.querySelector('#menu-search')!.addEventListener(
-    'click',
-    () => {
-      document.querySelector<HTMLButtonElement>('#site-search-trigger')!.click();
-    },
-    { signal },
-  );
-  // Close the outer dialog first so the next one restores focus to the menu trigger.
-  window.addEventListener(
-    'click',
-    (event) => {
-      if (!(event.target instanceof Element)) return;
-      if (menu.open && event.target.closest('a,[data-open-inquiry]')) closeMenu();
-      if (!event.target.closest('.nav-group')) closeDropdown();
-    },
-    { signal, capture: true },
-  );
-
-  function closeDropdown(restoreFocus = false) {
-    const group = desktop.querySelector<HTMLDetailsElement>('details[open]');
-    if (!group) return;
-    group.open = false;
-    if (restoreFocus) group.querySelector('summary')?.focus();
-  }
-  document.addEventListener(
-    'keydown',
-    (e) => {
-      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) closeDropdown(true);
-    },
-    { signal },
-  );
-  document.addEventListener(
-    'focusin',
-    (e) => {
-      if (e.target instanceof Node && !desktop.contains(e.target)) closeDropdown();
-    },
-    { signal },
-  );
+  });
+  menu.querySelector('#menu-close')!.addEventListener('click', closeMenu);
+  // Release the modal before activating an anchor or opening the inquiry.
+  menu.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a, [data-open-inquiry]')) {
+      menu.close();
+    }
+  }, { capture: true });
 
   let passed = false;
   let atFooter = false;
@@ -91,15 +55,11 @@ document.addEventListener('astro:page-load', () => {
     bar.inert = !visible;
     root.classList.toggle('quick-visible', visible);
   }
-  mobile.addEventListener(
-    'change',
-    () => {
-      closeMenu();
-      closeDropdown();
-      updateBar();
-    },
-    { signal },
-  );
+  mobile.addEventListener('change', () => {
+    closeMenu();
+    updateBar();
+  });
+  if (!landmark) return;
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
@@ -110,16 +70,8 @@ document.addEventListener('astro:page-load', () => {
     },
     { rootMargin: '-64px 0px 0px 0px' },
   );
-  if (landmark) observer.observe(landmark);
+  observer.observe(landmark);
   observer.observe(footer);
-  document.addEventListener(
-    'astro:before-swap',
-    () => {
-      closeMenu();
-      observer.disconnect();
-      root.classList.remove('quick-visible');
-      controller.abort();
-    },
-    { once: true },
-  );
-});
+}
+
+initNavigation();

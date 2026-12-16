@@ -33,7 +33,7 @@ function fitDialogs() {
 window.visualViewport?.addEventListener('resize', fitDialogs);
 window.visualViewport?.addEventListener('scroll', fitDialogs);
 
-document.addEventListener('astro:page-load', () => {
+function initInquiry() {
   fitDialogs();
   const dialog = document.querySelector<HTMLDialogElement>('#inquiry-modal')!;
   const intro = dialog.querySelector<HTMLElement>('#inquiry-start')!;
@@ -45,8 +45,6 @@ document.addEventListener('astro:page-load', () => {
   const name = contact.querySelector<HTMLInputElement>('[name=name]')!;
   const address = contact.querySelector<HTMLInputElement>('[name=contact]')!;
   const note = contact.querySelector('textarea')!;
-  const controls = new AbortController();
-  const { signal } = controls;
   let topic = '';
   let method = 'email';
   const values: Record<string, string> = { email: '', phone: '' };
@@ -108,8 +106,7 @@ document.addEventListener('astro:page-load', () => {
     if (next) start(next);
   }
 
-  // Intercept before Astro's document-level navigation listener. Keep bubbling
-  // so that the mobile menu can still dismiss itself after activation.
+  // Handle inquiry actions from the page, mobile menu and after-hours dialog.
   document.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
     const trigger = event.target.closest<HTMLElement>('[data-open-inquiry], [data-start], a[href="#inquiry"], a[href="/#inquiry"]');
@@ -117,7 +114,7 @@ document.addEventListener('astro:page-load', () => {
     event.preventDefault();
     trigger.closest('dialog')?.close();
     openInquiry(trigger.dataset.start || trigger.dataset.openInquiry || pageTopic());
-  }, { capture: true, signal });
+  }, { capture: true });
 
   dialog.addEventListener('click', event => {
     if (!(event.target instanceof Element)) return;
@@ -189,9 +186,7 @@ document.addEventListener('astro:page-load', () => {
     else if (dialog.open) dialog.close();
   };
   syncHash();
-  window.addEventListener('hashchange', syncHash, { signal });
-  document.addEventListener('astro:before-swap', () => {
-    if (dialog.open) dialog.close();
-    controls.abort();
-  }, { once: true });
-});
+  window.addEventListener('hashchange', syncHash);
+}
+
+initInquiry();

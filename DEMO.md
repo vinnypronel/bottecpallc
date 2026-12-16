@@ -10,9 +10,13 @@ node node_modules/astro/bin/astro.mjs preview --host 127.0.0.1 --port 4322
 
 For another preview host, set PUBLIC_PREVIEW_ORIGIN to its absolute origin before building. The preview is marked noindex by default. Restrict access separately before sharing any nonpublic information. The inquiry dialog only displays a sample. Phone and email links open real apps.
 
+## Simplified preview
+
+The homepage, privacy policy, disclaimer and error page are active. Former pages are preserved with an underscore prefix in `src/pages` and `src/pages/services` so Astro excludes them from routing. Search and chat components remain unmounted. Before restoring any of these features, review their copy for outdated biography, local-only messaging, and links to other inactive pages.
+
 ## Owner review before launch
 
-- Confirm Nick’s title and credentials, portrait use, Rutgers attendance, EisnerAmper experience and practice transition wording and date.
+- Confirm the revised portrait caption and short biography. Keep practice transition details out of the public copy.
 - Confirm the new-client policy, service area, business and estate services, and which client guides should describe actual engagements.
 - Confirm office details, map pin, holidays, seasonal hours and dates, document transfer options and quote language.
 - Keep the estimator out of navigation until the firm approves its tax year, calculations and assumptions. Retain the original internal pricing questions outside the website.

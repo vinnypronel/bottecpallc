@@ -5,57 +5,29 @@ import "../home.css";
 const services = [
   {
     name: "Individuals & families",
-    slug: "individuals",
     branch: "personal",
-    text: "Federal and New Jersey income tax returns for you and your family.",
-    action: "Ask about personal taxes",
+    text: "Federal and state income tax returns for individuals and families.",
+    action: "Inquire about individual taxes",
   },
   {
     name: "Small businesses",
-    slug: "business",
     branch: "business",
     text: "Business tax preparation, bookkeeping, payroll and sales tax filings.",
-    action: "Ask about business services",
+    action: "Inquire about business services",
   },
   {
     name: "Trusts & estates",
-    slug: "trusts-estates",
     branch: "estate",
     text: "Fiduciary income tax returns and New Jersey inheritance tax returns for trustees and executors.",
-    action: "Ask about a trust or estate",
-  },
-];
-
-const questions = [
-  {
-    q: "How do I make an appointment?",
-    a: "Call the Toms River office to discuss what you need and arrange a time to meet.",
-    href: "tel:+17322812700",
-    link: "Call 732-281-2700",
-  },
-  {
-    q: "What should I bring to my first visit?",
-    a: "Start with your photo ID, last year’s tax return, this year’s income forms and any tax notices. Use our document checklist to see what else applies to you.",
-    href: "/what-to-bring/",
-    link: "Open the checklist",
-  },
-  {
-    q: "Do you prepare both federal and New Jersey returns?",
-    a: "Yes. Botte CPA prepares federal and New Jersey income tax returns for individuals and families.",
-    href: "/services/individuals/",
-    link: "Explore individual tax services",
-  },
-  {
-    q: "How can I get a quote?",
-    a: "Call the office to discuss your return or the accounting work you need. The details of your situation help us give you a personalized quote.",
+    action: "Inquire about trusts and estates",
   },
 ];
 
 const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+Street+Suite+106+Toms+River+NJ+08753";
 ---
 <Site
-  title="CPA in Toms River, NJ | Tax & Accounting | Botte CPA"
-  description="Botte CPA, LLC provides personal and business tax preparation and accounting services in Toms River, NJ. Call 732-281-2700."
+  title="Botte CPA, LLC | Nationwide Tax & Accounting | Toms River, NJ"
+  description="Work with Nicholas Botte Jr, CPA, remotely across the United States or in person in Toms River, NJ. Tax preparation and accounting for individuals and businesses."
 >
   <div class="home">
     <svg class="home-symbols" aria-hidden="true" width="0" height="0">
@@ -72,8 +44,8 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
       <div class="wrap home-opening">
         <div class="home-intro">
           <p class="eyebrow">Toms River, New Jersey</p>
-          <h1 id="home-title">Your local CPA,<br /><em>Here year-round.</em></h1>
-          <p class="lead">Tax preparation and accounting for individuals, families, and businesses throughout Toms River and Ocean County.</p>
+          <h1 id="home-title">Your CPA,<br /><em>Here year-round.</em></h1>
+          <p class="lead">Tax preparation and accounting for individuals, families, and businesses nationwide, with in-person and remote service.</p>
           <div class="hero-actions">
             <button type="button" class="primary hero-cta" data-open-inquiry>
               Start an inquiry
@@ -88,13 +60,8 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
           </div>
         </div>
         <figure class="home-photo">
-          <img src="/media/nick.webp" srcset="/media/nick-768.webp 768w, /media/nick.webp 1350w" sizes="(max-width: 760px) 89vw, (max-width: 1280px) 44vw, 520px" width="1350" height="852" alt="Nick Botte" fetchpriority="high" />
-          <figcaption>
-            <a href="/meet-nick/" aria-label="Meet Nick Botte">
-              Nick Botte
-              <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-            </a>
-          </figcaption>
+          <img src="/media/nick.webp" srcset="/media/nick-768.webp 768w, /media/nick.webp 1350w" sizes="(max-width: 760px) 89vw, (max-width: 1280px) 44vw, 520px" width="1350" height="852" alt="Nicholas Botte Jr" fetchpriority="high" />
+          <figcaption>Nicholas Botte Jr, CPA<span>Owner</span></figcaption>
         </figure>
       </div>
     </section>
@@ -102,23 +69,14 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
     <section id="services" class="wrap home-section home-split" aria-labelledby="services-title">
       <div class="home-services-intro">
         <p class="eyebrow">Our services</p>
-        <h2 id="services-title">Tax preparation &amp; accounting</h2>
-        <a class="home-link" href="/services/">
-          Explore all services
-          <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-        </a>
+        <h2 id="services-title">Tax preparation &amp;&nbsp;accounting</h2>
       </div>
       <div class="home-service-list">
-        {services.map(({ name, slug, branch, text, action }, index) => (
+        {services.map(({ name, branch, text, action }, index) => (
           <article>
             <span class="home-number" aria-hidden="true">0{index + 1}</span>
             <div>
-              <h3>
-                <a href={`/services/${slug}/`}>
-                  {name}
-                  <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-                </a>
-              </h3>
+              <h3>{name}</h3>
               <p>{text}</p>
               <button type="button" class="home-link" data-start={branch}>{action}</button>
             </div>
@@ -129,59 +87,11 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
 
     <section id="firm" class="home-bio" aria-labelledby="firm-title">
       <div class="wrap home-section home-split">
+        <h2 id="firm-title">Meet Nicholas Botte Jr</h2>
         <div>
-          <h2 id="firm-title">Meet Nick Botte</h2>
+          <p>As the owner of Botte CPA, LLC, Nicholas works with individuals, families, and businesses across the country.</p>
+          <p>He attended Rutgers Business School and previously worked at EisnerAmper. Today, he serves clients both remotely and in person at his Toms River office.</p>
         </div>
-        <div>
-          <p>Nick is taking over the Toms River accounting practice that Michael Delaney has run for 15 years.</p>
-          <p>Nick attended Rutgers Business School and worked at EisnerAmper. If you’ve worked with Michael before, call our Washington Street office with questions about the transition or your next appointment.</p>
-          <a class="home-link" href="/meet-nick/">
-            More about Nick
-            <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="home-clients" aria-labelledby="clients-title">
-      <div class="wrap home-section">
-        <div class="home-split">
-          <div>
-            <h2 id="clients-title">Already a client?</h2>
-          </div>
-          <div>
-            <h3>Getting ready for your appointment?</h3>
-            <p>Gather your tax documents at your own pace. Check off each item as you find it, then print the list to bring along.</p>
-            <a class="primary" href="/what-to-bring/">
-              View document checklist
-              <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-            </a>
-          </div>
-        </div>
-        <nav aria-label="Client shortcuts">
-          <a href="/resources/">Tax resources <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg></a>
-          <a href="/office/">Office hours <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg></a>
-          <a href={mapUrl}>Get directions <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg></a>
-        </nav>
-      </div>
-    </section>
-
-    <section class="wrap home-section home-split" aria-labelledby="questions-title">
-      <div>
-        <h2 id="questions-title">Common questions</h2>
-        <a class="home-link" href="/faq/">
-          View all FAQs
-          <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-        </a>
-      </div>
-      <div class="home-questions">
-        {questions.map(({ q, a, href, link }) => (
-          <details>
-            <summary>{q}</summary>
-            <p>{a}</p>
-            {href && <a class="home-link" href={href}>{link}</a>}
-          </details>
-        ))}
       </div>
     </section>
 
@@ -196,31 +106,23 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
           </address>
           <a class="home-link" href={mapUrl}>
             <svg class="home-icon" aria-hidden="true"><use href="#home-pin" /></svg>
-            Get directions on Google Maps
+            Google Maps directions
           </a>
         </div>
         <div class="home-contact">
           <div>
-            <h3>Regular hours</h3>
+            <h3>Office Hours</h3>
             <p>Monday–Friday<br />8:30 am–4:30 pm</p>
             <p>Call to confirm filing season hours.</p>
           </div>
           <div>
             <h3>Contact</h3>
-            <a href="tel:+17322812700">732-281-2700</a>
+            <p>Phone: <a href="tel:+17322812700">732-281-2700</a></p>
+            <p>Fax: 732-281-2702</p>
             <a href="mailto:nick@bottecpa.com">nick@bottecpa.com</a>
-            <p>Fax · 732-281-2702</p>
           </div>
         </div>
       </div>
-    </section>
-
-    <section class="wrap home-closing" aria-labelledby="closing-title">
-      <h2 id="closing-title">How can we help?</h2>
-      <button class="primary" type="button" data-open-inquiry>
-        Start an inquiry
-        <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
-      </button>
     </section>
   </div>
 </Site>

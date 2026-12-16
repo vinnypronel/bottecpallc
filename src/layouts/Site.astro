@@ -1,10 +1,7 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import CallButton from '../components/CallButton.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import AfterHoursModal from '../components/AfterHoursModal.astro';
-import SiteSearch from '../components/SiteSearch.astro';
-import ChatWidget from '../components/ChatWidget.astro';
 import '../motion.css';
 
 interface Props {
@@ -20,29 +17,18 @@ const site = Astro.site!.origin;
 const path = Astro.url.pathname.replace(/\/+$/, '') + '/';
 const canonical = site + path;
 const preview = import.meta.env.DEV || import.meta.env.PUBLIC_SITE_MODE !== 'production';
-const shareOrigin = preview ? (import.meta.env.PUBLIC_PREVIEW_ORIGIN || Astro.url.origin) : site;
-const shareImage = new URL('/media/botte-share.jpg', shareOrigin).href;
-const imageAlt = 'Nick Botte, Botte CPA, LLC. Tax preparation and accounting in Toms River, New Jersey.';
-const services = [
-  ['/services/', 'All services'],
-  ['/services/individuals/', 'Individuals & families'],
-  ['/services/business/', 'Businesses'],
-  ['/services/trusts-estates/', 'Trusts & estates'],
-  ['/services/retirees/', 'Retirees & seniors'],
-  ['/services/contractors/', 'Contractors & self-employed'],
-  ['/services/tax-notices/', 'IRS & NJ tax notices']
-];
-const resources = [['/what-to-bring/', 'What to bring'], ['/resources/', 'Tax resources']];
+// Static builds use Astro.site as the request origin, even for the demo.
+const demoOrigin = import.meta.env.PUBLIC_PREVIEW_ORIGIN || 'https://bottecpallc.vercel.app';
+const shareOrigin = import.meta.env.DEV ? Astro.url.origin : preview ? demoOrigin : site;
+const shareImage = new URL('/media/botte-share.jpg?v=2', shareOrigin).href;
+const imageAlt = 'Nicholas Botte Jr, CPA, owner of Botte CPA, LLC in Toms River, New Jersey.';
 const navigation = [
-  { name:'Services', children:services },
-  { name:'Meet Nick', href:'/meet-nick/' },
-  { name:'Client resources', children:resources },
-  { name:'FAQ', href:'/faq/' },
-  { name:'Office', href:'/office/' }
+  {name: 'Services', href: '/#services'},
+  {name: 'About', mobile: 'Meet Nicholas', href: '/#firm'},
+  {name: 'Office & Contact', href: '/#office'}
 ];
-const current = (url:string) => path===url ? 'page' : undefined;
 const firm = { '@id':site+'/#firm' };
-const person = { '@id':site+'/meet-nick/#nick' };
+const person = { '@id':site+'/#nicholas' };
 const website = { '@id':site+'/#website' };
 const jsonLd = {
   '@context':'https://schema.org',
@@ -50,15 +36,15 @@ const jsonLd = {
     { ...firm, '@type':'AccountingService', name:'Botte CPA, LLC', url:site+'/',
       logo:site+'/media/botte-transparent.webp', image:site+'/media/botte-share.jpg',
       telephone:'+1-732-281-2700', faxNumber:'+1-732-281-2702', email:'nick@bottecpa.com',
-      areaServed:['Toms River, NJ','Ocean County, NJ'],
+      areaServed:{'@type':'Country', name:'United States'},
       address:{'@type':'PostalAddress',streetAddress:'44 Washington Street, Suite 106',
         addressLocality:'Toms River',addressRegion:'NJ',postalCode:'08753',addressCountry:'US'},
       openingHoursSpecification:{'@type':'OpeningHoursSpecification',
         dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'], opens:'08:30', closes:'16:30'} },
-    { ...person, '@type':'Person', name:'Nick Botte', url:site+'/meet-nick/', image:site+'/media/nick.webp', worksFor:firm },
+    { ...person, '@type':'Person', name:'Nicholas Botte Jr', jobTitle:'CPA, Owner', url:site+'/#firm', image:site+'/media/nick.webp', worksFor:firm },
     { ...website, '@type':'WebSite', name:'Botte CPA, LLC', url:site+'/', publisher:firm },
     { '@type':'WebPage','@id':canonical+'#page', url:canonical, name:title, description, isPartOf:website,
-      about:path==='/meet-nick/' ? person : firm },
+      about:firm },
     ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])
   ]
 };
@@ -94,7 +80,7 @@ const jsonLd = {
   <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="preload" href="/fonts/lora.woff2" as="font" type="font/woff2" crossorigin/>
   <link rel="stylesheet" href="/style.css"/>
-  <ClientRouter fallback="swap"/>
+  {/* Native navigation avoids WebKit crashes when returning from a legal page. */}
   <script src="../interactions.ts"></script>
   <script src="../inquiry.ts"></script>
 </head>
@@ -104,49 +90,23 @@ const jsonLd = {
     <div class="bar wrap">
       <a href="/" aria-label="Botte CPA home"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212"/></a>
       <nav aria-label="Main navigation">
-        {navigation.map(item=>item.children ?
-          <details class="nav-group" name="desktop-nav">
-            <summary class:list={[item.children.some(([url])=>current(url)) && 'active']}>{item.name}</summary>
-            <div class="nav-dropdown">{item.children.map(([url,name])=><a href={url} aria-current={current(url)}>{name}</a>)}</div>
-          </details> :
-          <a href={item.href} aria-current={current(item.href!)}>{item.name}</a>)}
+        {navigation.map(item => <a href={item.href}>{item.name}</a>)}
       </nav>
-      <SiteSearch />
-      <div class="desktop-call"><CallButton /></div>
-      <div class="phone-call"><CallButton label="Call" /></div>
       <button id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
     </div>
   </header>
-  <div class="credentials">
-    <ul class="wrap" aria-label="About Botte CPA">
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6c0 5 5 8 9 10 4-2 9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/></svg>New Jersey CPA firm</li>
-      <li><b aria-hidden="true">R</b>Rutgers Business School</li>
-      <li><b aria-hidden="true">EA</b>Former EisnerAmper</li>
-      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Toms River &amp; Ocean County</li>
-    </ul>
-  </div>
   <dialog id="mobile-menu" aria-label="Site menu">
     <div class="menu-body wrap">
       <div class="menu-top">
         <a href="/"><img class="logo" width="600" height="212" src="/media/botte-transparent.webp" alt="Botte CPA home"/></a>
         <button type="button" aria-label="Close menu" id="menu-close" autofocus>×</button>
       </div>
-      <button type="button" id="menu-search" aria-haspopup="dialog">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
-        Search the site
-      </button>
       <nav aria-label="Mobile navigation">
-        <a href="/" aria-current={current('/')}>Home</a>
-        {navigation.map(item=>item.children ?
-          <details name="mobile-nav">
-            <summary>{item.name}</summary>
-            {item.children.map(([url,name])=><a href={url} aria-current={current(url)}>{name}</a>)}
-          </details> :
-          <a href={item.href} aria-current={current(item.href!)}>{item.name==='Office'?'Office & directions':item.name==='FAQ'?'Frequently asked questions':item.name}</a>)}
+        <a href="/">Home</a>
+        {navigation.map(item => <a href={item.href}>{item.mobile ?? item.name}</a>)}
       </nav>
       <div class="menu-contact">
         <button type="button" class="primary" data-open-inquiry>Start an inquiry</button>
-        <a href="tel:+17322812700">Call 732-281-2700</a>
       </div>
     </div>
   </dialog>
@@ -157,26 +117,12 @@ const jsonLd = {
   </aside>
   <footer class="site-footer">
     <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <a href="/"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC home" width="600" height="212" loading="lazy"/></a>
-          <address>44 Washington Street, Suite 106<br/>Toms River, NJ 08753</address>
-          <a href="tel:+17322812700">732-281-2700</a><br/>
-          <a href="mailto:nick@bottecpa.com">nick@bottecpa.com</a>
-        </div>
-        <nav aria-label="Services">{services.map(([url,label])=><a href={url}>{label}</a>)}</nav>
-        <nav aria-label="Firm and client resources">
-          <a href="/meet-nick/">Meet Nick</a>
-          {resources.map(([url,label])=><a href={url}>{label}</a>)}
-          <a href="/faq/">FAQ</a>
-          <a href="/office/">Office & directions</a>
-        </nav>
-      </div>
-      <div class="legal"><span>© {new Date().getFullYear()} Botte CPA, LLC</span><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a></div>
+      <div class="legal">
+        <a href="/"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC home" width="600" height="212" loading="lazy"/></a>
+        <span>© {new Date().getFullYear()} Botte CPA, LLC</span><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a></div>
     </div>
   </footer>
   <InquiryModal />
   <AfterHoursModal />
-  <ChatWidget />
 </body>
 </html>
