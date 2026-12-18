@@ -3,6 +3,7 @@ import CallButton from '../components/CallButton.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import AfterHoursModal from '../components/AfterHoursModal.astro';
 import SiteSearch from '../components/SiteSearch.astro';
+import 'lenis/dist/lenis.css';
 import '../motion.css';
 
 interface Props {
@@ -145,6 +146,8 @@ const jsonLd = {
         <span>© {new Date().getFullYear()} Botte CPA, LLC</span><a href="/privacy/">Privacy policy</a><a href="/disclaimer/">Disclaimer</a></div>
     </div>
   </footer>
+  <div hidden class="page-scrollbar" role="scrollbar" aria-label="Page scroll" aria-controls="main"
+    aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
   <InquiryModal />
   <AfterHoursModal />
 </body>

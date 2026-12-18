@@ -1,4 +1,47 @@
-export function mountScrollbar(thumb: HTMLElement, instantScroll: (top:number) => void) {
+import Lenis from 'lenis';
+
+export function initScrolling() {
+  const thumb = document.querySelector<HTMLElement>('.page-scrollbar')!;
+  const native = matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce), (any-pointer: coarse)');
+  let lenis: Lenis | undefined;
+
+  function sync() {
+    if (native.matches || 'ontouchstart' in window || document.querySelector('dialog[open]')) {
+      lenis?.destroy();
+      lenis = undefined;
+      return;
+    }
+    lenis ??= new Lenis({
+      autoRaf: true,
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - 2 ** (-10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1.5,
+      prevent: node => node.matches('textarea, select, [data-lenis-prevent]'),
+    });
+  }
+
+  const dialogs = new MutationObserver(sync);
+  document.querySelectorAll('dialog').forEach(dialog => dialogs.observe(dialog, { attributeFilter: ['open'] }));
+  native.addEventListener('change', sync);
+  sync();
+  const unmount = mountScrollbar(thumb, top => {
+    if (lenis) lenis.scrollTo(top, { immediate: true });
+    else window.scrollTo({ top, behavior: 'instant' });
+  });
+
+  // Keep the active listeners for pages restored from the back/forward cache.
+  window.addEventListener('pagehide', event => {
+    if (event.persisted) return;
+    dialogs.disconnect();
+    native.removeEventListener('change', sync);
+    lenis?.destroy();
+    unmount();
+  });
+}
+
+function mountScrollbar(thumb: HTMLElement, instantScroll: (top:number) => void) {
     let hideTimer: ReturnType<typeof setTimeout>;
     let drag: { y: number; scroll: number } | null = null;
 
@@ -34,14 +77,10 @@ export function mountScrollbar(thumb: HTMLElement, instantScroll: (top:number) =
       }, 2500);
     };
 
-    const scrollTo = (top: number) => {
-      instantScroll(top);
-    };
-
     const down = (event: PointerEvent) => {
       if (event.button !== 0) return;
 
-      if (!thumb.hasPointerCapture(event.pointerId)) thumb.focus({preventScroll:true});
+      instantScroll(window.scrollY);
       drag = { y: event.clientY, scroll: window.scrollY };
       thumb.setPointerCapture(event.pointerId);
       reveal();
@@ -53,7 +92,7 @@ export function mountScrollbar(thumb: HTMLElement, instantScroll: (top:number) =
 
       const { travel, max } = metrics();
       if (travel > 0) {
-        scrollTo(drag.scroll + ((event.clientY - drag.y) / travel) * max);
+        instantScroll(drag.scroll + ((event.clientY - drag.y) / travel) * max);
       }
     };
 
@@ -75,7 +114,7 @@ export function mountScrollbar(thumb: HTMLElement, instantScroll: (top:number) =
       if (!(event.key in targets)) return;
 
       event.preventDefault();
-      scrollTo(targets[event.key]);
+      instantScroll(targets[event.key]);
       reveal();
     };
 

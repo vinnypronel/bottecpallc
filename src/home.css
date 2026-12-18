@@ -75,17 +75,6 @@
   align-items: center;
   gap: .7rem clamp(1.25rem,2.2vw,2rem);
 }
-.home-call {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
-  line-height: 1.45;
-  min-height: 48px;
-  font-weight: 600;
-  text-decoration: none;
-}
-.home .home-call .home-icon { width: 1.05rem; }
-.home-call:hover { color: var(--home-blue); text-decoration: underline; }
 .home-photo {
   margin: 0;
   position: relative;
@@ -271,7 +260,7 @@
 @media (max-width: 365px) {
   .home .hero-actions { gap: .35rem .85rem; }
   .home .hero-actions .primary { padding-inline: .8rem; gap: .35rem; }
-  .home .home-call .home-icon { display: none; }
+  .hero-actions .phone-ring-icon { display: none; }
   .home-opening { padding-top: 1.75rem; }
   .home .primary { font-size: .94rem; padding-inline: .85rem; }
   .home-service-list article { gap: .55rem; }

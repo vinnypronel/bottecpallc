@@ -1,4 +1,5 @@
-// Native scrolling preserves pinch zoom, browser scroll restoration and touch momentum.
+import { initScrolling } from './scrollbar';
+
 function initNavigation() {
   const root = document.documentElement;
   const menu = document.querySelector<HTMLDialogElement>('#mobile-menu')!;
@@ -75,3 +76,4 @@ function initNavigation() {
 }
 
 initNavigation();
+initScrolling();

@@ -1,5 +1,6 @@
 ---
 import Site from "../layouts/Site.astro";
+import CallButton from "../components/CallButton.astro";
 import "../home.css";
 
 const services = [
@@ -57,12 +58,7 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
               Start an inquiry
               <svg class="home-icon" aria-hidden="true"><use href="#home-arrow" /></svg>
             </button>
-            <a class="home-call" href="tel:+17322812700">
-              <svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 3H4a2 2 0 0 0-2 2 19 19 0 0 0 17 17 2 2 0 0 0 2-2v-3a2 2 0 0 0-1.7-2l-3.2-.7a2 2 0 0 0-1.9.55l-1.4 1.4a15 15 0 0 1-5.2-5.2L9 9.7a2 2 0 0 0 .55-1.9L8.6 4.5A2 2 0 0 0 6.7 3Z" />
-              </svg>
-              Call the office
-            </a>
+            <CallButton />
           </div>
         </div>
         <figure class="home-photo">
