@@ -15,6 +15,7 @@ export default defineConfig(({ mode }) => {
         ASSETS: bindings.assets(),
         DEPLOYMENT_STAGE: bindings.text(live ? 'production' : 'demo'),
         PUBLIC_SITE_MODE: bindings.text(live ? 'production' : 'preview'),
+        ...(!live && process.env.GITHUB_SHA ? { DEMO_REVISION: bindings.text(process.env.GITHUB_SHA) } : {}),
         ...(live ? { RESEND_API_KEY: bindings.secret(), TURNSTILE_SECRET: bindings.secret() } : {}),
         INQUIRY_FROM: bindings.text('inquiries@notify.bottecpa.com'),
         TURNSTILE_HOSTNAMES: bindings.text('bottecpa.com'),

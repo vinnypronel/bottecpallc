@@ -12,7 +12,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname !== '/api/inquiry') return env.ASSETS.fetch(request);
-    if (request.method !== 'POST') return result(405);
+    if (request.method !== 'POST') {
+      const response = result(405);
+      if (env.DEPLOYMENT_STAGE === 'demo' && env.DEMO_REVISION) {
+        response.headers.set('X-Demo-Revision', env.DEMO_REVISION);
+      }
+      return response;
+    }
     if (url.origin !== 'https://bottecpa.com' || request.headers.get('origin') !== url.origin) return result(403);
     if (env.DEPLOYMENT_STAGE !== 'production' || env.PUBLIC_SITE_MODE !== 'production') return result(503);
     const headers = Object.fromEntries(request.headers);
