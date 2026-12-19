@@ -192,6 +192,10 @@
   margin-top: .75em;
   background: var(--home-blue);
 }
+:is(.home-bio, .home-office) .home-split {
+  padding-block: clamp(2.25rem, 4vw, 3.25rem);
+  align-items: center;
+}
 .home-bio {
   background: var(--ink);
   color: white;
