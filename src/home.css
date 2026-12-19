@@ -1,5 +1,5 @@
 /* Local to the homepage. The layout owns the header, navigation and footer. */
-.home :is(#services,#firm,#office) { scroll-margin-top: -12px; }
+.home :is(#services,#firm,#office) { scroll-margin-top: -.75rem; }
 @media (max-width: 64em) {
   .home :is(#services,#firm,#office) { scroll-margin-top: -20px; }
 }
@@ -39,7 +39,7 @@
   height: 1px;
   background: currentColor;
 }
-.home .primary { max-width: 100%; min-height: 52px; gap: 1rem; }
+.home .primary { max-width: 100%; min-height: 3.25rem; gap: 1rem; }
 .home .primary .home-icon { width: 1.35rem; height: 1.35rem; }
 .home-hero {
   background: linear-gradient(107deg, #f7fafc 4%, #ecf4fa 66%, #dfebf5);
@@ -83,7 +83,7 @@
 .home-photo::before {
   content: "";
   position: absolute;
-  inset: -14px -14px 20% 26%;
+  inset: -.875rem -.875rem 20% 26%;
   border-top: 1px solid #8eaec7;
   border-right: 1px solid #8eaec7;
   z-index: -1;

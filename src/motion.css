@@ -46,22 +46,22 @@ html .skip:focus {
   align-items: center;
 }
 .bar {
-  gap: clamp(16px, 2.2vw, 34px);
-  min-height: 72px;
+  gap: clamp(1rem, 2.2vw, 2.125rem);
+  min-height: 4.5rem;
 }
 .logo {
   display: block;
-  width: 124px;
+  width: 7.75rem;
   height: auto;
 }
 .bar nav {
-  gap: clamp(16px, 2.2vw, 36px);
+  gap: clamp(1rem, 2.2vw, 2.25rem);
   font-weight: 500;
 }
 .bar nav > a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: max(44px, 2.75rem);
   text-decoration: none;
   background: linear-gradient(var(--accent), var(--accent)) left 95%/0 1px no-repeat;
   transition: background-size .22s;
@@ -75,7 +75,12 @@ html .skip:focus {
   font-weight: 650;
 }
 .bar nav > a[aria-current] { background-size: 100% 2px; }
-.bar #site-search-trigger { min-height: 44px; }
+.bar #site-search-trigger {
+  width: clamp(12rem, 16vw, 15rem);
+  min-height: max(36px, 2.375rem);
+  padding-inline: 1rem;
+}
+.bar #site-search-trigger svg { width: 1rem; height: 1rem; }
 #menu-search {
   display: flex;
   align-items: center;
@@ -408,13 +413,13 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
     transition: transform .3s var(--slide), color .4s, gap .35s, padding .35s var(--slide);
   }
   .hero-actions .call {
-    padding-inline: 28px;
-    min-height: 52px;
+    padding-inline: 1.75rem;
+    min-height: 3.25rem;
   }
   .call::before {
     content: "";
     position: absolute;
-    inset: 0 7px;
+    inset: 0 .4375rem;
     z-index: -1;
     background: #d8e9f7;
     border-radius: 7px;
@@ -434,7 +439,7 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
     color: white;
     gap: 8px;
   }
-  .hero-actions .call:is(:hover, :focus-visible) { padding-inline: 16px; }
+  .hero-actions .call:is(:hover, :focus-visible) { padding-inline: 1rem; }
   .call:is(:hover, :focus-visible)::before { background: var(--accent); }
   .call:is(:hover, :focus-visible) .phone-ring-icon {
     width: 16px;

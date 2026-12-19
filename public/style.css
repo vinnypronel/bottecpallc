@@ -17,7 +17,14 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  scroll-padding-top: 5.25rem;
+}
+/* Desktop reference: 1190px of content in a 1536px viewport.
+   Keep body text readable on compact desktops and limit growth on ultrawides. */
+@media screen and (width > 64em) {
+  html {
+    font-size: clamp(87.5%, min(100vw / 96, max(100%, 2.55vh)), 250%);
+  }
 }
 body {
   margin: 0;
@@ -64,7 +71,7 @@ summary {
   z-index: 2;
 }
 .wrap {
-  width: min(1190px, 89%);
+  width: min(74.375rem, 89%);
   margin: auto;
 }
 .primary,

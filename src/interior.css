@@ -96,7 +96,7 @@
 .inside-columns > :first-child { min-width: 0; }
 .inside-columns > .inside-related {
   position: sticky;
-  top: calc(clamp(64px, 5vw, 72px) + clamp(1rem, 3vh, 2rem));
+  top: calc(clamp(4rem, 5vw, 4.5rem) + clamp(1rem, 3vh, 2rem));
   align-self: start;
   width: 100%;
   max-width: none;
@@ -200,7 +200,7 @@
 .inside-links section + section { margin-top: 2rem; }
 .inside-links section > :last-child {
   position: sticky;
-  top: calc(clamp(64px, 5vw, 72px) + clamp(1rem, 3vh, 2rem));
+  top: calc(clamp(4rem, 5vw, 4.5rem) + clamp(1rem, 3vh, 2rem));
   align-self: start;
   margin-block: 0;
 }
