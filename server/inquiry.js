@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { preferences, serviceOptions, topics } from '../src/data/inquiry.js';
 
 const recipient = 'nick@bottecpa.com';
@@ -54,15 +53,15 @@ export async function handleInquiry(req, { env, send, verify }) {
     if (h.origin !== 'https://bottecpa.com' || h.host !== 'bottecpa.com') return 403;
     if (h['content-type']?.split(';')[0] !== 'application/json') return 415;
     if (Number(h['content-length']) > 8192) return 413;
-    if (limited(h['x-vercel-forwarded-for'] || req.socket?.remoteAddress)) return 429;
+    if (limited(h['cf-connecting-ip'] || 'unknown')) return 429;
     const data = req.body;
-    if (!data || Buffer.byteLength(JSON.stringify(data)) > 8192) return 400;
+    if (!data || new TextEncoder().encode(JSON.stringify(data)).length > 8192) return 400;
     const mail = message(data, env.INQUIRY_FROM);
     if (!mail) return 400;
-    if (env.PUBLIC_SITE_MODE !== 'production' || env.VERCEL_ENV !== 'production' ||
+    if (env.PUBLIC_SITE_MODE !== 'production' || env.DEPLOYMENT_STAGE !== 'production' ||
         !env.RESEND_API_KEY || !email.test(env.INQUIRY_FROM || '')) return 503;
     if (await verify(data.token, env) !== true) return 403;
-    const key = createHash('sha256').update(data.id + JSON.stringify(mail)).digest('hex');
+    const key = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data.id + JSON.stringify(mail)))), byte => byte.toString(16).padStart(2, '0')).join('');
     const response = await send('https://api.resend.com/emails', {
       method: 'POST',
       headers: {

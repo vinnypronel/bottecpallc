@@ -21,7 +21,7 @@ const path = Astro.url.pathname.replace(/\/+$/, '') + '/';
 const canonical = site + path;
 const preview = !live;
 // Static builds use Astro.site as the request origin, even for the demo.
-const demoOrigin = import.meta.env.PUBLIC_PREVIEW_ORIGIN || 'https://bottecpallc.vercel.app';
+const demoOrigin = import.meta.env.PUBLIC_PREVIEW_ORIGIN || 'https://botte-cpa-demo.pronelweb.workers.dev';
 const shareOrigin = import.meta.env.DEV ? Astro.url.origin : preview ? demoOrigin : site;
 const shareImage = new URL('/media/botte-share.jpg?v=2', shareOrigin).href;
 const imageAlt = 'Nicholas Botte Jr, CPA, owner of Botte CPA, LLC in Toms River, New Jersey.';

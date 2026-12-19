@@ -24,25 +24,16 @@ Service detail pages and other archived pages with an underscore prefix stay out
 - Keep the estimator out of navigation until the firm approves its tax year, calculations and assumptions. Retain the original internal pricing questions outside the website.
 - Review legal pages and update them for any change to delivery, storage, analytics or processors.
 
-## Production checks
+## Cloudflare hosting
 
-Run `npm test` to exercise the inquiry handler with mocked providers and build both versions in isolated temporary folders. No email is sent. A static Astro preview alone cannot serve the Vercel function at `/api/inquiry`.
+The public demo is https://botte-cpa-demo.pronelweb.workers.dev/ in the Pronelweb account. Pushes to main run the Cloudflare demo workflow in GitHub Actions. It tests both modes, publishes only the preview package and verifies the deployed revision. The repository secret CLOUDFLARE_DEMO_API_TOKEN is limited to the demo Worker. The workflow can also be run manually on main. Production deployment remains separate.
 
-Keep the site in demo mode until commercial hosting, both hostnames and sender verification are ready. Use `bottecpa.com` as the primary hostname and redirect `www` to it. Only requests from the canonical HTTPS origin can send. All Vercel-hosted demo aliases should return a noindex header.
+Run npm test for both site modes and simulated provider checks. Run npm run build:cloudflare to build the preview and package the Worker. From edge, run npx vite preview to test locally and npx cf deploy --prebuilt --dry-run to inspect the package. With the correct Cloudflare account authenticated, npm run deploy:demo from the root rebuilds and deploys the preview Worker. Never upload the repository, secrets, or a launch build to the demo.
 
-In Resend, add the proposed sending subdomain `notify.bottecpa.com`. Have the DNS team apply only the exact sending records Resend generates for that subdomain. Leave Microsoft 365 mail routing, root SPF, other verification records and nameservers intact. Verify the domain before enabling delivery. The office recipient is fixed at `nick@bottecpa.com`. Email requests set the visitor as Reply-To. Callback requests include the phone number in the message.
+## Launch
 
-Set these variables in the Vercel Production environment only. Keep secrets in the platform's secret store.
-
-| Name | Value |
-| --- | --- |
-| RESEND_API_KEY | Sending-only key scoped to the verified sender domain |
-| INQUIRY_FROM | Bare verified sender address, proposed `inquiries@notify.bottecpa.com` |
-| PUBLIC_TURNSTILE_SITEKEY | Public key for the managed widget |
-| TURNSTILE_SECRET | Private widget secret |
-| TURNSTILE_HOSTNAMES | `bottecpa.com` only |
-| PUBLIC_SITE_MODE | Set to `production` last, once ready to launch |
-
-Turnstile uses action `inquiry`. The server verifies success, action and hostname before contacting Resend. The local burst limiter operates per function instance. The form rejects links and obvious SSN patterns, but cannot identify every sensitive detail. Do not use it to receive tax records.
-
-Redeploy after changing environment variables. Test both hostnames, HTTPS, redirects, canonical URLs, production robots directives, sitemap, social image and the form with simulated delivery only. Real receipt and production-widget replay checks remain separate from simulated tests. Submit the sitemap in Search Console after launch.
+1. Compare a full current zone export from IT against the pending Cloudflare zone including mail, validation, any subdomains, DNSSEC and sender records. Keep the old website and Microsoft 365 records intact during the nameserver migration. Coordinate registrar changes with IT separately. Reconfirm assigned nameservers before switching.
+2. Verify notify.bottecpa.com in Resend. Use a sending-only key limited to that domain. The office recipient is nick@bottecpa.com. The sender is inquiries@notify.bottecpa.com. Do not request tax records in this form.
+3. Set PUBLIC_TURNSTILE_SITEKEY to the public key for the existing managed inquiry widget and run npm run build:launch. This generates the separate botte-cpa Worker with workers.dev disabled. Supply TURNSTILE_SECRET and RESEND_API_KEY through Cloudflare secrets only. They are required bindings. Never put secret values in build settings, Git, or logs.
+4. Inspect the launch output in edge with npx cf deploy --prebuilt --dry-run. Deploy the reviewed launch package with both secrets configured. Rebuild immediately before deployment because demo and launch share the same output directory.
+5. When authorized, attach bottecpa.com to the production Worker and redirect www to the apex preserving paths and queries. Review bot preferences and page insight sharing. Verify HTTPS, redirects, canonical tags, sitemap, robots, mobile and desktop. The API checks the exact origin, hostname and inquiry action. Its burst limiter is per Worker isolate. Keep delivery tests simulated unless explicitly authorized.

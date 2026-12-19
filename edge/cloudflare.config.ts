@@ -1,0 +1,24 @@
+import { bindings, defineConfig } from 'cf/config';
+
+export default defineConfig(({ mode }) => {
+  const live = mode === 'launch';
+  return {
+    worker: {
+      name: live ? 'botte-cpa' : 'botte-cpa-demo',
+      entrypoint: './worker.js',
+      compatibilityDate: '2026-12-18',
+      workersDev: !live,
+      previewUrls: false,
+      observability: { enabled: true, logs: { invocationLogs: false } },
+      assets: { runWorkerFirst: ['/api/*'], notFoundHandling: '404-page' },
+      env: {
+        ASSETS: bindings.assets(),
+        DEPLOYMENT_STAGE: bindings.text(live ? 'production' : 'demo'),
+        PUBLIC_SITE_MODE: bindings.text(live ? 'production' : 'preview'),
+        ...(live ? { RESEND_API_KEY: bindings.secret(), TURNSTILE_SECRET: bindings.secret() } : {}),
+        INQUIRY_FROM: bindings.text('inquiries@notify.bottecpa.com'),
+        TURNSTILE_HOSTNAMES: bindings.text('bottecpa.com'),
+      },
+    },
+  };
+});

@@ -8,8 +8,8 @@ import { execFileSync } from 'node:child_process';
 const site = 'https://bottecpa.com';
 const routes = ['/', '/about/', '/contact/', '/faq/', '/what-to-bring/', '/privacy/', '/disclaimer/'];
 
-test('Vercel rejects launching without credentials or with test keys', () => {
-  const env = { ...process.env, VERCEL: '1', VERCEL_ENV: 'production', PUBLIC_SITE_MODE: 'production',
+test('Cloudflare launch build rejects missing and test site keys', () => {
+  const env = { ...process.env, CF_LAUNCH_BUILD: '1', DEPLOYMENT_STAGE: 'production', PUBLIC_SITE_MODE: 'production',
     RESEND_API_KEY: '', INQUIRY_FROM: '', PUBLIC_TURNSTILE_SITEKEY: '', TURNSTILE_SECRET: '', TURNSTILE_HOSTNAMES: '' };
   const check = () => execFileSync(process.execPath, ['astro.config.mjs'], { env, stdio: 'pipe' });
   assert.throws(check, /Missing or invalid production inquiry settings/);
@@ -23,7 +23,7 @@ for (const mode of ['preview', 'production']) {
     const out = mkdtempSync(join(tmpdir(), 'botte-check-'));
     t.after(() => rmSync(out, { recursive: true, force: true }));
     execFileSync(process.execPath, ['node_modules/astro/bin/astro.mjs', 'build', '--outDir', out], {
-      env: { ...process.env, VERCEL: '', PUBLIC_SITE_MODE: mode, PUBLIC_TURNSTILE_SITEKEY: '1x00000000000000000000AA', PUBLIC_PREVIEW_ORIGIN: 'https://bottecpallc.vercel.app' },
+      env: { ...process.env, CF_LAUNCH_BUILD: '1', PUBLIC_SITE_MODE: mode, PUBLIC_TURNSTILE_SITEKEY: '0xSamplePublicKeyForBuildTests', PUBLIC_PREVIEW_ORIGIN: 'https://botte-cpa-demo.pronelweb.workers.dev' },
     });
     const read = file => readFileSync(join(out, file), 'utf8');
     const production = mode === 'production';
@@ -44,7 +44,7 @@ for (const mode of ['preview', 'production']) {
       assert.equal(html.includes('id="send-inquiry"'), production);
       assert.equal(html.includes('Demo only'), !production);
       if (production) {
-        assert.ok(html.includes('data-sitekey="1x00000000000000000000AA"'));
+        assert.ok(html.includes('data-sitekey="0xSamplePublicKeyForBuildTests"'));
         assert.ok(html.includes('property="og:url" content="' + site + route + '"'));
         assert.ok(html.includes('property="og:image" content="' + site + '/media/botte-share.jpg'));
         assert.doesNotMatch(html, /vercel\.app|This sample stays|preview form|sample entries/i);

@@ -6,13 +6,13 @@ import { handleInquiry } from '../server/inquiry.js';
 function fixture() {
   const calls = [];
   const req = {
-    headers: { host: 'bottecpa.com', origin: 'https://bottecpa.com', 'content-type': 'application/json', 'x-vercel-forwarded-for': randomUUID() },
+    headers: { host: 'bottecpa.com', origin: 'https://bottecpa.com', 'content-type': 'application/json', 'cf-connecting-ip': randomUUID() },
     method: 'POST',
     body: { id: randomUUID(), name: 'Sample Client', contact: 'sample@example.com', method: 'email',
       topic: 'personal', services: [], preference: 'Remotely', note: 'Sample only', website: '' },
   };
   const deps = {
-    env: { PUBLIC_SITE_MODE: 'production', VERCEL_ENV: 'production', RESEND_API_KEY: 'test', INQUIRY_FROM: 'web@example.com' },
+    env: { PUBLIC_SITE_MODE: 'production', DEPLOYMENT_STAGE: 'production', RESEND_API_KEY: 'test', INQUIRY_FROM: 'web@example.com' },
     verify: async () => true,
     send: async (url, opts) => {
       calls.push({ url, ...opts, body: JSON.parse(opts.body) });
@@ -63,7 +63,7 @@ test('request checks, deployment gates and bot checks fail closed', async () => 
   for (const [modify, status] of [
     [f => f.req.method = 'GET', 405], [f => f.req.headers.origin = 'https://other.example', 403],
     [f => f.req.headers['content-type'] = 'text/plain', 415], [f => f.req.headers['content-length'] = '9500', 413],
-    [f => f.deps.env.VERCEL_ENV = 'preview', 503], [f => f.deps.env.PUBLIC_SITE_MODE = '', 503],
+    [f => f.deps.env.DEPLOYMENT_STAGE = 'preview', 503], [f => f.deps.env.PUBLIC_SITE_MODE = '', 503],
     [f => f.deps.env.RESEND_API_KEY = '', 503], [f => f.deps.env.INQUIRY_FROM = '', 503],
     [f => f.deps.verify = async () => false, 403],
     [f => f.deps.verify = async () => ({}), 403],
