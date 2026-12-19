@@ -2,11 +2,11 @@ import Lenis from 'lenis';
 
 export function initScrolling() {
   const thumb = document.querySelector<HTMLElement>('.page-scrollbar')!;
-  const native = matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce), (any-pointer: coarse)');
+  const native = matchMedia('(max-width: 768px), (prefers-reduced-motion: reduce)');
   let lenis: Lenis | undefined;
 
   function sync() {
-    if (native.matches || 'ontouchstart' in window || document.querySelector('dialog[open]')) {
+    if (native.matches || document.querySelector('dialog[open]')) {
       lenis?.destroy();
       lenis = undefined;
       return;
@@ -16,12 +16,25 @@ export function initScrolling() {
       duration: 1.2,
       easing: t => Math.min(1, 1.001 - 2 ** (-10 * t)),
       smoothWheel: true,
+      syncTouch: false,
       wheelMultiplier: 1,
       touchMultiplier: 1.5,
       prevent: node => node.matches('textarea, select, [data-lenis-prevent]'),
     });
   }
 
+  // Stop wheel momentum before the browser handles the fragment, focus and history.
+  function interruptForAnchor(event: MouseEvent) {
+    if (lenis?.isScrolling !== 'smooth' || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null;
+    if (!link?.hash || link.origin !== location.origin || link.pathname !== location.pathname ||
+        link.search !== location.search || link.target === '_blank' || link.hasAttribute('download')) return;
+    lenis.stop();
+    lenis.start();
+  }
+
+  window.addEventListener('click', interruptForAnchor);
   const dialogs = new MutationObserver(sync);
   document.querySelectorAll('dialog').forEach(dialog => dialogs.observe(dialog, { attributeFilter: ['open'] }));
   native.addEventListener('change', sync);
@@ -35,6 +48,7 @@ export function initScrolling() {
   window.addEventListener('pagehide', event => {
     if (event.persisted) return;
     dialogs.disconnect();
+    window.removeEventListener('click', interruptForAnchor);
     native.removeEventListener('change', sync);
     lenis?.destroy();
     unmount();
