@@ -1,17 +1,8 @@
-const topics: Record<string, string> = {
-  personal: 'Individual tax preparation',
-  business: 'Business services',
-  estate: 'Trusts and estates',
-  general: 'General inquiry',
-  retirees: 'Retirement income',
-  contractors: 'Self-employment',
-  'tax-notices': 'Tax notice',
-};
+import { createVerification } from './inquiry-verification';
+import { topics as labels, serviceOptions as options } from './data/inquiry.js';
 
-const serviceOptions: Record<string, string[]> = {
-  business: ['Business tax preparation', 'Bookkeeping', 'Payroll', 'Sales tax', 'I’m not sure'],
-  estate: ['Fiduciary income tax return', 'New Jersey inheritance tax return', 'I’m not sure'],
-};
+const topics: Record<string, string> = labels;
+const serviceOptions: Record<string, string[]> = options;
 
 function pageTopic() {
   const path = location.pathname.match(/^\/services\/([^/]+)\/?$/)?.[1];
@@ -40,6 +31,16 @@ function initInquiry() {
   const services = dialog.querySelector<HTMLFormElement>('#inquiry-services')!;
   const contact = dialog.querySelector<HTMLFormElement>('#inquiry-contact')!;
   const review = dialog.querySelector<HTMLElement>('#inquiry-review')!;
+  const success = dialog.querySelector<HTMLElement>('#inquiry-success')!;
+  const demo = dialog.querySelector<HTMLElement>('#demo-note');
+  const submit = review.querySelector<HTMLButtonElement>('#send-inquiry');
+  const edit = review.querySelector<HTMLButtonElement>('#edit')!;
+  const error = review.querySelector<HTMLElement>('#inquiry-error')!;
+  const website = contact.querySelector<HTMLInputElement>('[name=website]')!;
+  let requestId = '';
+  const verification = submit
+    ? createVerification(review.querySelector<HTMLElement>('#inquiry-verification')!, submit)
+    : null;
   const summary = review.querySelector('dl')!;
   const items = services.querySelector<HTMLElement>('.items')!;
   const name = contact.querySelector<HTMLInputElement>('[name=name]')!;
@@ -51,11 +52,14 @@ function initInquiry() {
   const values: Record<string, string> = { email: '', phone: '' };
 
   function step(next: HTMLElement) {
-    for (const el of [intro, services, contact, review]) el.hidden = next !== el;
+    for (const el of [intro, services, contact, review, success]) el.hidden = next !== el;
+    error.hidden = true;
+    if (next === review) void verification?.open();
+    else verification?.close();
     const number = next === intro ? 1 : next === services || !serviceOptions[topic] ? 2 : 3;
     const label = next === review ? 'Review' : 'Step ' + number;
-    dialog.querySelector('#inquiry-step')!.textContent = next === intro ? label : label + ' · ' + topics[topic];
-    dialog.querySelector<HTMLElement>('#demo-note')!.hidden = next === review;
+    dialog.querySelector('#inquiry-step')!.textContent = next === success ? 'Submitted' : next === intro ? label : label + ' · ' + topics[topic];
+    if (demo) demo.hidden = next === review;
     dialog.scrollTop = 0;
     next.querySelector<HTMLElement>('.step-title')?.focus({ preventScroll: true });
   }
@@ -72,6 +76,11 @@ function initInquiry() {
   }
 
   function clear() {
+    requestId = '';
+    edit.disabled = false;
+    if (submit) {
+      submit.textContent = 'Send inquiry';
+    }
     topic = values.email = values.phone = '';
     contact.reset();
     setMethod('email');
@@ -181,8 +190,47 @@ function initInquiry() {
     }
     step(review);
   });
-  review.querySelector('#edit')!.addEventListener('click', () => step(contact));
-  review.querySelector('#restart')!.addEventListener('click', clear);
+  edit.addEventListener('click', () => step(contact));
+  review.querySelector('#restart')?.addEventListener('click', clear);
+  submit?.addEventListener('click', async () => {
+    if (submit.disabled || !verification?.token) return;
+    const id = requestId ||= crypto.randomUUID();
+    const token = verification.token;
+    verification.close();
+    submit.disabled = edit.disabled = true;
+    submit.textContent = 'Sending…';
+    error.hidden = true;
+    let message = 'We couldn’t confirm your request. Please try again or call 732-281-2700.';
+    try {
+      const response = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: AbortSignal.timeout(20000),
+        body: JSON.stringify({
+          id, token, topic, services: new FormData(services).getAll('service'), method,
+          name: name.value.trim(), contact: address.value.trim(), preference: preference.value,
+          note: note.value.trim(), website: website.value,
+        }),
+      });
+      if (response.ok && (await response.json()).ok === true) {
+        if (requestId !== id) return;
+        clear();
+        step(success);
+        return;
+      }
+      if (response.status === 400) message = 'Check your contact details and remove any links or sensitive information.';
+      if (response.status === 429) message = 'Please wait a minute before trying again, or call 732-281-2700.';
+      if (response.status === 403) message = 'We couldn’t verify this request. Please try again or call 732-281-2700.';
+    } catch {
+      // Keep the review available for a retry with the same idempotency key.
+    }
+    if (requestId !== id) return;
+    error.textContent = message;
+    error.hidden = false;
+    edit.disabled = false;
+    submit.textContent = 'Send inquiry';
+    void verification.open();
+  });
 
   const syncHash = () => {
     if (location.hash === '#inquiry') openInquiry();

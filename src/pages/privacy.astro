@@ -1,17 +1,22 @@
 ---
+import { live } from '../site-mode';
 import Interior from './_Interior.astro';
 ---
 <Interior
   title="Privacy Policy | Botte CPA, LLC"
-  description="How the Botte CPA website preview handles sample inquiries and contact information."
+  description="How the Botte CPA website handles inquiries and contact information."
   crumb="Privacy"
   heading="Privacy policy"
-  intro="This policy describes the Botte CPA website preview. Please use sample details when trying the inquiry form."
+  intro="Learn how this website handles inquiries and what stays on your device."
 >
   <div class="inside-articles">
     <section>
-      <h2>Sample inquiries</h2>
-      <p>The form accepts a name, contact method, email address or phone number, a service selection and an optional note. This preview displays those entries in your browser. It does not deliver an inquiry to the office.</p>
+      <h2>Inquiries</h2>
+      {live ? (
+        <p>We use your name, contact details, service selection, meeting preference and optional note to respond to your inquiry. Vercel hosts the site. Cloudflare Turnstile checks browser and network information to help prevent spam. Resend processes the email to our office. Please leave out sensitive information.</p>
+      ) : (
+        <p>This demo displays sample entries in your browser. It does not send them to the office. Please use sample details only.</p>
+      )}
       <p>Your browser may remember form entries through its own autofill settings.</p>
     </section>
     <section>
@@ -20,7 +25,7 @@ import Interior from './_Interior.astro';
     </section>
     <section>
       <h2>Visiting this site & following links</h2>
-      <p>Loading a page sends ordinary request information, such as your IP address and browser details, to the server providing it. This preview does not use analytics trackers. Google Maps, government websites and other external services apply their own privacy policies when you visit them.</p>
+      <p>Loading a page sends ordinary request information, such as your IP address and browser details, to the server providing it. We do not use analytics trackers on this site. Google Maps, government websites and other external services apply their own privacy policies when you visit them.</p>
     </section>
     <section>
       <h2>Getting in touch</h2>

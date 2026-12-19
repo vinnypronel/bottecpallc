@@ -1,3 +1,7 @@
+---
+import { live } from '../site-mode';
+import { preferences } from '../data/inquiry.js';
+---
 <dialog id="inquiry-modal" class="inquiry-dialog" aria-labelledby="inquiry-modal-title" data-lenis-prevent>
   <div class="inquiry-dialog-card">
     <div class="inquiry-dialog-header">
@@ -9,7 +13,7 @@
       </button>
     </div>
     <div id="inquiry">
-      <p id="demo-note">Demo only · Use sample details. Nothing is sent.</p>
+      {!live && <p id="demo-note">Demo only · Use sample details. Nothing is sent.</p>}
       <p id="inquiry-step">Step 1</p>
       <div id="inquiry-start">
         <h3 class="step-title" tabindex="-1" autofocus>Who can we help?</h3>
@@ -42,26 +46,34 @@
         <label class="field"><span class="contact-label">Email address</span><input name="contact" type="email" autocomplete="email" maxlength="254" required/></label>
         <label class="field">How would you prefer to work with us? (optional)
           <select name="preference">
-            <option>No preference</option>
-            <option>Remotely</option>
-            <option>In person in Toms River</option>
+            {preferences.map(option => <option>{option}</option>)}
           </select>
         </label>
         <label class="field">Short note (optional)<textarea name="note" rows="2" maxlength="500" aria-describedby="inquiry-warning"></textarea></label>
-        <p id="inquiry-warning" class="hint">Leave out tax IDs, bank details and confidential information.</p>
+        <p id="inquiry-warning" class="hint">Leave out links, tax IDs, bank details and confidential information.</p>
+        <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"/></label>
         <div class="actions">
-          <button class="primary">Preview inquiry</button>
+          <button class="primary">{live ? 'Review inquiry' : 'Preview inquiry'}</button>
           <button type="button" class="back">Back</button>
         </div>
       </form>
       <div id="inquiry-review" hidden>
-        <h3 class="step-title" tabindex="-1">Inquiry preview</h3>
+        <h3 class="step-title" tabindex="-1">{live ? 'Review your inquiry' : 'Inquiry preview'}</h3>
         <dl class="summary"></dl>
-        <p>This sample stays in your browser. No message was sent.</p>
+        {live ? <p class="hint">Send these details to Botte CPA to request a response. <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+          : <p>This sample stays in your browser. No message was sent.</p>}
+        {live && <div id="inquiry-verification" data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITEKEY}></div>}
+        <p role="alert" id="inquiry-error" hidden></p>
         <div class="actions">
-          <button type="button" class="primary" id="restart">Start again</button>
+          {live ? <button type="button" class="primary" id="send-inquiry" disabled>Send inquiry</button>
+            : <button type="button" class="primary" id="restart">Start again</button>}
           <button type="button" class="back" id="edit">Edit details</button>
         </div>
+      </div>
+      <div id="inquiry-success" hidden>
+        <h3 class="step-title" tabindex="-1">Thank you for your inquiry.</h3>
+        <p>Your request was submitted to Botte CPA. If you have a deadline, please call <a href="tel:+17322812700">732-281-2700</a>.</p>
+        <button type="button" class="primary" data-close-inquiry>Done</button>
       </div>
     </div>
   </div>
@@ -187,4 +199,8 @@
   #inquiry .summary dt { color: #475968; font-size: .875rem; }
   #inquiry .summary dd { margin: .1rem 0 .7rem; overflow-wrap: anywhere; white-space: pre-wrap; }
   #inquiry .summary dd:last-child { margin-bottom: 0; }
+  #inquiry-error { color: #922b18; margin-top: .8rem; }
+  #inquiry-verification { margin-top: .75rem; }
+  #inquiry button:disabled { opacity: .7; cursor: wait; }
+  #inquiry-success .primary { margin-top: 1rem; }
 </style>

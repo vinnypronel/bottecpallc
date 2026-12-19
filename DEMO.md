@@ -26,4 +26,23 @@ Service detail pages and other archived pages with an underscore prefix stay out
 
 ## Production checks
 
-Only an explicit PUBLIC_SITE_MODE=production static build enables indexing. This setting does not activate delivery. Confirm the domain and mailbox setup, preserve mail DNS, implement server validation and spam controls, and verify receipt for both inquiry methods before enabling live submissions. Check the domain redirects, canonical URLs, sitemap, link preview and mobile Safari on the intended host. Verify business profiles on Google, Apple and Bing including any previous practice listing. Connect Search Console and submit the sitemap after launch.
+Run `npm test` to exercise the inquiry handler with mocked providers and build both versions in isolated temporary folders. No email is sent. A static Astro preview alone cannot serve the Vercel function at `/api/inquiry`.
+
+Keep the site in demo mode until commercial hosting, both hostnames and sender verification are ready. Use `bottecpa.com` as the primary hostname and redirect `www` to it. Only requests from the canonical HTTPS origin can send. All Vercel-hosted demo aliases should return a noindex header.
+
+In Resend, add the proposed sending subdomain `notify.bottecpa.com`. Have the DNS team apply only the exact sending records Resend generates for that subdomain. Leave Microsoft 365 mail routing, root SPF, other verification records and nameservers intact. Verify the domain before enabling delivery. The office recipient is fixed at `nick@bottecpa.com`. Email requests set the visitor as Reply-To. Callback requests include the phone number in the message.
+
+Set these variables in the Vercel Production environment only. Keep secrets in the platform's secret store.
+
+| Name | Value |
+| --- | --- |
+| RESEND_API_KEY | Sending-only key scoped to the verified sender domain |
+| INQUIRY_FROM | Bare verified sender address, proposed `inquiries@notify.bottecpa.com` |
+| PUBLIC_TURNSTILE_SITEKEY | Public key for the managed widget |
+| TURNSTILE_SECRET | Private widget secret |
+| TURNSTILE_HOSTNAMES | `bottecpa.com` only |
+| PUBLIC_SITE_MODE | Set to `production` last, once ready to launch |
+
+Turnstile uses action `inquiry`. The server verifies success, action and hostname before contacting Resend. The local burst limiter operates per function instance. The form rejects links and obvious SSN patterns, but cannot identify every sensitive detail. Do not use it to receive tax records.
+
+Redeploy after changing environment variables. Test both hostnames, HTTPS, redirects, canonical URLs, production robots directives, sitemap, social image and the form with simulated delivery only. Real receipt and production-widget replay checks remain separate from simulated tests. Submit the sitemap in Search Console after launch.

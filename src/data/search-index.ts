@@ -11,7 +11,7 @@ export interface SearchItem {
 export const SEARCH_ITEMS: SearchItem[] = [
   {
     title: 'Start an inquiry', url: '/#inquiry', category: 'Contact',
-    summary: 'Choose a service and preview an email or callback request.',
+    summary: 'Choose a service and how you’d like the office to contact you.',
     keywords: ['get started', 'inquire', 'callback', 'call me', 'message']
   },
   {
@@ -52,6 +52,6 @@ export const SEARCH_ITEMS: SearchItem[] = [
   ...questions.map(({id, question, answer, keywords}) => ({
     title: question, url: '/faq/#' + id, category: 'FAQ', summary: answer, keywords
   })),
-  {title: 'Privacy policy', url: '/privacy/', category: 'Website', summary: 'How the preview handles your information.', keywords: ['data']},
-  {title: 'Website disclaimer', url: '/disclaimer/', category: 'Website', summary: 'About this website and the demo form.', keywords: ['terms']},
+  {title: 'Privacy policy', url: '/privacy/', category: 'Website', summary: 'How the site handles your information.', keywords: ['data']},
+  {title: 'Website disclaimer', url: '/disclaimer/', category: 'Website', summary: 'About this website and the inquiry form.', keywords: ['terms']},
 ];
