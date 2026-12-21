@@ -261,10 +261,12 @@
   .home-contact { border-top: 1px solid var(--rule); padding-top: 1.6rem; gap: 1.6rem; }
   .home-contact h3 { margin-bottom:.45rem; }
 }
+@media (max-width: 480px), (min-width: 761px) and (max-width: 900px) {
+  .home .hero-actions { gap: .65rem; }
+  .home .hero-actions .primary { flex: 1 0 9.5rem; padding-inline: .5rem; gap: .35rem; }
+}
 @media (max-width: 365px) {
-  .home .hero-actions { gap: .35rem .85rem; }
-  .home .hero-actions .primary { padding-inline: .8rem; gap: .35rem; }
-  .hero-actions .phone-ring-icon { display: none; }
+  .home .hero-actions .primary { flex-basis: 100%; }
   .home-opening { padding-top: 1.75rem; }
   .home .primary { font-size: .94rem; padding-inline: .85rem; }
   .home-service-list article { gap: .55rem; }
