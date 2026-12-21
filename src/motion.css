@@ -395,15 +395,8 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
   .page-scrollbar { transition: none; }
 }
 
-/* Keep the touch target and handset visible on phones. */
-.hero-actions .call {
-  color: var(--ink);
-  background: transparent;
-  min-height: 48px;
-  padding: 0;
-}
 @media (min-width: 431px) and (hover: hover) and (pointer: fine) {
-  .hero-actions .call, .after-hours-actions .call, .quick-actions .call {
+  .after-hours-actions .call, .quick-actions .call {
     --slide: cubic-bezier(.16, 1, .3, 1);
     position: relative;
     isolation: isolate;
@@ -412,10 +405,13 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
     background: transparent;
     transition: transform .3s var(--slide), color .4s, gap .35s, padding .35s var(--slide);
   }
-  .hero-actions .call {
-    padding-inline: 1.75rem;
-    min-height: 3.25rem;
+  .home .hero-actions .hero-phone {
+    --slide: cubic-bezier(.16, 1, .3, 1);
+    gap: 0;
+    min-width: 11.5em;
+    transition: transform .3s var(--slide), background-color .22s, border-color .22s, gap .35s;
   }
+  .home .hero-actions .hero-phone:is(:hover, :focus-visible) { gap: 8px; }
   .call::before {
     content: "";
     position: absolute;
@@ -426,7 +422,7 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
     transform: skewX(-10deg);
     transition: background-color .4s;
   }
-  .call .phone-ring-icon {
+  :is(.call, .hero-phone) .phone-ring-icon {
     width: 0;
     height: 16px;
     opacity: 0;
@@ -434,25 +430,24 @@ html:has(dialog[open]) .page-scrollbar { display: none; }
     transform: scale(.4);
     transition: width .35s var(--slide), opacity .3s, transform .35s var(--slide);
   }
-  .call:is(:hover, :focus-visible) {
+  :is(.call, .hero-phone):is(:hover, :focus-visible) {
     transform: translate(3px, -3px);
     color: white;
     gap: 8px;
   }
-  .hero-actions .call:is(:hover, :focus-visible) { padding-inline: 1rem; }
   .call:is(:hover, :focus-visible)::before { background: var(--accent); }
-  .call:is(:hover, :focus-visible) .phone-ring-icon {
+  :is(.call, .hero-phone):is(:hover, :focus-visible) .phone-ring-icon {
     width: 16px;
     opacity: 1;
     transform: scale(1);
   }
   @media (prefers-reduced-motion: no-preference) {
-    .call:is(:hover, :focus-visible) .phone-ring-icon {
+    :is(.call, .hero-phone):is(:hover, :focus-visible) .phone-ring-icon {
       animation: phoneRing .6s ease-in-out infinite alternate;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .call:is(:hover, :focus-visible) { transform: none; }
+    :is(.call, .hero-phone):is(:hover, :focus-visible) { transform: none; }
   }
 }
 @keyframes phoneRing {
