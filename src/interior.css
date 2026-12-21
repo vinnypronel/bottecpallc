@@ -230,12 +230,13 @@
     linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat;
   transition: background-size .2s;
 }
-.inside-faq [open] summary::after { background-size: 2px 0%,100% 2px; }
-.inside-faq summary:hover, .inside-faq details[open] summary { color: var(--accent); }
-.inside-faq p { margin: -.3rem 0 1.4rem; max-width: 62ch; }
+.inside-faq [open]:not([data-closing]) summary::after { background-size: 2px 0%,100% 2px; }
+.inside-faq summary:hover, .inside-faq [open]:not([data-closing]) summary { color: var(--accent); }
+.faq-answer { overflow: hidden; }
+.inside-faq p { margin: 0 0 1.4rem; max-width: 62ch; }
+.faq-answer > a { display: inline-block; margin-bottom: 1.4rem; }
 @media (prefers-reduced-motion: no-preference) {
   .inside-content a:hover span[aria-hidden] { translate: .25rem; }
-  .inside-faq [open] p { animation: surface-in .23s var(--ease-out); }
 }
 @media (max-width: 850px) {
   .inside-intro, .inside-columns, .inside-links section, .inside-office {

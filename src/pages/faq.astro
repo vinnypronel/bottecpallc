@@ -24,8 +24,10 @@ const schema = [{
     <div class="inside-faq">
       {questions.map(({id, question, answer}) => <details id={id}>
         <summary>{question}</summary>
-        <p><PhoneText text={answer} /></p>
-        {id === 'documents' && <a href="/what-to-bring/">Open the checklist</a>}
+        <div class="faq-answer">
+          <p><PhoneText text={answer} /></p>
+          {id === 'documents' && <a href="/what-to-bring/">Open the checklist</a>}
+        </div>
       </details>)}
     </div>
     <aside class="inside-related">
@@ -36,6 +38,36 @@ const schema = [{
   </div>
 </Interior>
 <script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll<HTMLDetailsElement>('.inside-faq details').forEach(entry => {
+    const answer = entry.querySelector<HTMLElement>('.faq-answer')!;
+    let motion: Animation | undefined;
+
+    entry.querySelector('summary')!.addEventListener('click', event => {
+      if (!motion && reducedMotion.matches) return;
+      event.preventDefault();
+      const expanding = !entry.open || entry.hasAttribute('data-closing');
+      const height = entry.open ? answer.getBoundingClientRect().height : 0;
+      const opacity = entry.open ? getComputedStyle(answer).opacity : '0';
+      motion?.cancel();
+      // Keep native details open until its answer has fully collapsed.
+      entry.open = true;
+      entry.toggleAttribute('data-closing', !expanding);
+      motion = answer.animate([
+        { height: height + 'px', opacity },
+        { height: (expanding ? answer.scrollHeight : 0) + 'px', opacity: expanding ? 1 : 0 },
+      ], {
+        duration: expanding ? 360 : 280,
+        easing: 'cubic-bezier(.25, .8, .25, 1)',
+      });
+      motion.onfinish = () => {
+        entry.open = expanding;
+        entry.removeAttribute('data-closing');
+        motion = undefined;
+      };
+    });
+  });
+
   function revealAnswer() {
     const entry = document.getElementById(location.hash.slice(1));
     if (entry instanceof HTMLDetailsElement) {
