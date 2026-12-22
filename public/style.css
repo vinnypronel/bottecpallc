@@ -34,7 +34,7 @@ body {
   font: 1rem/1.65 var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-a {
+a, .fax-number {
   color: inherit;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 1px;
@@ -187,3 +187,5 @@ input {
 #inquiry .field textarea {
   width: 100%;
 }
+
+.fax-number { text-decoration-line: underline; white-space: nowrap; }

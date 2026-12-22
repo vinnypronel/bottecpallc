@@ -208,8 +208,8 @@
   gap: 2.5rem;
 }
 .home-contact h3 { margin-bottom: .8rem; }
-.home-contact a { display: inline-flex; align-items: center; min-height: 44px; color: var(--home-blue); max-width: 100%; }
-.home-contact p:has(a) { display: flex; flex-wrap: wrap; align-items: center; column-gap: .3em; }
+.home-contact :is(a, .fax-number) { display: inline-flex; align-items: center; min-height: 44px; color: var(--home-blue); max-width: 100%; }
+.home-contact p:has(a, .fax-number) { display: flex; flex-wrap: wrap; align-items: center; column-gap: .3em; }
 .home .home-contact p:not(.eyebrow) { margin: 0; }
 @media (min-width: 1101px) {
   #services.home-split { display: block; }

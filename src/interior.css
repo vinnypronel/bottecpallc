@@ -18,13 +18,14 @@
 .inside-head nav a,
 .inside-contact a,
 .inside-office a,
+.inside-office .fax-number,
 .inside-articles section > a {
   display: inline-flex;
   min-height: 44px;
   align-items: center;
   gap: .5em;
 }
-.inside a { color: var(--accent); font-weight: 550; }
+.inside a, .inside-office .fax-number { color: var(--accent); font-weight: 550; }
 .inside a[href^="tel:"] { white-space: nowrap; }
 .inside a:hover { color: var(--ink); }
 .inside-head nav a { text-decoration: none; }
