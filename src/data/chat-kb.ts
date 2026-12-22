@@ -174,10 +174,9 @@ const SYNONYMS: Record<string, string> = {
   // Nick / Firm
   nick: 'nick',
   botte: 'nick',
-  delaney: 'nick',
-  michael: 'nick',
+  founder: 'nick',
   rutgers: 'nick',
-  eisneramper: 'nick',
+  owner: 'nick',
   background: 'nick',
   experience: 'nick',
   // Contact
@@ -229,13 +228,13 @@ const KB_ENTRIES: KbEntry[] = [
     },
     phrases: {
       'office hours': 6,
-      'filing season': 4,
+      'after hours': 4,
       'open on saturday': 5,
       'when are you open': 5,
     },
     reply: {
-      text: 'Regular hours are Monday through Friday, 8:30 am to 4:30 pm Eastern. Call to check seasonal hours before visiting.',
-      links: [{ label: 'Office & Hours', href: '/office/' }],
+      text: 'Regular hours are Monday through Friday, 8:30 am to 4:30 pm Eastern. Additional availability by appointment only.',
+      links: [{ label: 'Office & Hours', href: '/contact/' }],
       actions: [{ label: 'Call 732-281-2700', type: 'call', href: 'tel:+17322812700' }],
     },
   },
@@ -262,7 +261,7 @@ const KB_ENTRIES: KbEntry[] = [
     },
     reply: {
       text: 'Our office is at 44 Washington Street, Suite 106, Toms River, NJ 08753. Call the office if you need help finding the entrance or parking.',
-      links: [{ label: 'Office & Directions', href: '/office/' }],
+      links: [{ label: 'Office & Directions', href: '/contact/' }],
       actions: [{ label: 'Call 732-281-2700', type: 'call', href: 'tel:+17322812700' }],
     },
   },
@@ -285,7 +284,7 @@ const KB_ENTRIES: KbEntry[] = [
       text: 'Call 732-281-2700 to ask how to share paperwork securely. Keep tax documents, bank details and Social Security numbers out of chat and email.',
       links: [
         { label: 'What to bring', href: '/what-to-bring/' },
-        { label: 'Office & Contact', href: '/office/' },
+        { label: 'Office & Contact', href: '/contact/' },
       ],
       actions: [
         { label: 'Start an inquiry', type: 'inquiry' },
@@ -501,15 +500,15 @@ const KB_ENTRIES: KbEntry[] = [
     },
     phrases: {
       'meet nick': 6,
-      'michael delaney': 6,
+      'corporate finance': 6,
       'who is nick': 6,
       'about the firm': 5,
     },
     reply: {
-      text: 'Nick Botte attended Rutgers Business School and worked at EisnerAmper. He is taking over the Toms River practice Michael Delaney has run for 15 years.',
+      text: 'Nicholas Botte Jr. is the founder and owner of Botte CPA, LLC. He is a New Jersey CPA and Rutgers Business School graduate with experience in public accounting and corporate finance.',
       links: [
-        { label: 'Meet Nick', href: '/meet-nick/' },
-        { label: 'Office & Hours', href: '/office/' },
+        { label: 'Meet Nick', href: '/about/' },
+        { label: 'Office & Hours', href: '/contact/' },
       ],
       actions: [{ label: 'Start an inquiry', type: 'inquiry' }],
     },
@@ -534,7 +533,7 @@ const KB_ENTRIES: KbEntry[] = [
     },
     reply: {
       text: 'Call 732-281-2700 to ask about availability or appointments.\nEmail nick@bottecpa.com for general questions only.\nFax 732-281-2702',
-      links: [{ label: 'Office & Contact', href: '/office/' }],
+      links: [{ label: 'Office & Contact', href: '/contact/' }],
       actions: [
         { label: 'Start an inquiry', type: 'inquiry' },
         { label: 'Call 732-281-2700', type: 'call', href: 'tel:+17322812700' },
@@ -567,7 +566,7 @@ const KB_ENTRIES: KbEntry[] = [
       text: 'Please call the office to ask about remote appointments or returns involving multiple states.',
       links: [
         { label: 'Individuals & Families', href: '/services/individuals/' },
-        { label: 'Office & Contact', href: '/office/' },
+        { label: 'Office & Contact', href: '/contact/' },
       ],
       actions: [{ label: 'Start an inquiry', type: 'inquiry' }],
     },
@@ -664,7 +663,7 @@ const KB_ENTRIES: KbEntry[] = [
       text: 'Hello! I can help you find services, directions, office hours or the document checklist.',
       links: [
         { label: 'Services', href: '/services/' },
-        { label: 'Office & Hours', href: '/office/' },
+        { label: 'Office & Hours', href: '/contact/' },
       ],
     },
   },

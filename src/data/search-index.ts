@@ -16,8 +16,8 @@ export const SEARCH_ITEMS: SearchItem[] = [
   },
   {
     title: 'Office hours & directions', url: '/contact/', category: 'Contact',
-    summary: '44 Washington Street, Suite 106, Toms River, NJ. Call 732-281-2700.',
-    keywords: ['open', 'closed', 'phone number', 'location', 'address', 'map', 'visit', 'fax', 'email', 'contact', 'office hours']
+    summary: '44 Washington Street, Suite 106, Toms River, NJ. Call 732-281-2700. Additional availability by appointment only.',
+    keywords: ['open', 'closed', 'phone number', 'location', 'address', 'map', 'visit', 'fax', 'email', 'contact', 'office hours', 'after hours', 'additional availability']
   },
   {
     title: 'Document checklist', url: '/what-to-bring/', category: 'FAQ',
@@ -40,9 +40,9 @@ export const SEARCH_ITEMS: SearchItem[] = [
     keywords: ['estate', 'trust', 'executor', 'beneficiary', '1041']
   },
   {
-    title: 'Meet Nicholas Botte Jr, CPA', url: '/about/', category: 'About',
-    summary: 'Meet the owner of Botte CPA and learn about his experience.',
-    keywords: ['nick', 'owner', 'rutgers', 'eisneramper', 'accountant', 'bio']
+    title: 'Meet Nicholas Botte Jr., CPA', url: '/about/', category: 'About',
+    summary: 'Meet the founder and owner of Botte CPA, LLC, a New Jersey CPA with experience in public accounting and corporate finance.',
+    keywords: ['nick', 'owner', 'founder', 'rutgers', 'advisory', 'credentials', 'accountant', 'bio']
   },
   {
     title: 'Frequently asked questions', url: '/faq/', category: 'FAQ',

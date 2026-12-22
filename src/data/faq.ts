@@ -8,8 +8,8 @@ export const questions = [
   {
     id: 'appointment',
     question: 'How do I schedule an appointment?',
-    answer: 'Call 732-281-2700 to ask about availability. Mention whether you prefer to work remotely or meet at the Toms River office.',
-    keywords: ['appointment', 'book', 'availability', 'schedule', 'meeting', 'new client']
+    answer: 'Call 732-281-2700 to schedule a remote or in-person meeting at the Toms River office. Meetings outside regular office hours are available by appointment only.',
+    keywords: ['appointment', 'book', 'availability', 'schedule', 'meeting', 'new client', 'after hours', 'outside office hours']
   },
   {
     id: 'fees',

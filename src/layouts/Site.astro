@@ -24,7 +24,7 @@ const preview = !live;
 const demoOrigin = import.meta.env.PUBLIC_PREVIEW_ORIGIN || 'https://botte-cpa-demo.pronelweb.workers.dev';
 const shareOrigin = import.meta.env.DEV ? Astro.url.origin : preview ? demoOrigin : site;
 const shareImage = new URL('/media/botte-share.jpg?v=2', shareOrigin).href;
-const imageAlt = 'Nicholas Botte Jr, CPA, owner of Botte CPA, LLC in Toms River, New Jersey.';
+const imageAlt = 'Nicholas Botte Jr., CPA, founder and owner of Botte CPA, LLC in Toms River, New Jersey.';
 const navigation = [
   {name: 'Home', href: '/'},
   {name: 'Services', href: '/#services'},
@@ -39,7 +39,7 @@ const website = { '@id':site+'/#website' };
 const jsonLd = {
   '@context':'https://schema.org',
   '@graph':[
-    { ...firm, '@type':'AccountingService', name:'Botte CPA, LLC', url:site+'/',
+    { ...firm, '@type':'AccountingService', name:'Botte CPA, LLC', founder:person, url:site+'/',
       logo:site+'/media/botte-transparent.webp', image:site+'/media/botte-share.jpg',
       telephone:'+1-732-281-2700', faxNumber:'+1-732-281-2702', email:'nick@bottecpa.com',
       hasOfferCatalog: {
@@ -53,7 +53,13 @@ const jsonLd = {
         addressLocality:'Toms River',addressRegion:'NJ',postalCode:'08753',addressCountry:'US'},
       openingHoursSpecification:{'@type':'OpeningHoursSpecification',
         dayOfWeek:['Monday','Tuesday','Wednesday','Thursday','Friday'], opens:'08:30', closes:'16:30'} },
-    { ...person, '@type':'Person', name:'Nicholas Botte Jr', jobTitle:'CPA, Owner', url:site+'/about/', image:site+'/media/nick.webp', worksFor:firm },
+    { ...person, '@type':'Person', name:'Nicholas Botte Jr.', jobTitle:'Founder & Owner',
+      url:site+'/about/', image:site+'/media/nick.webp', worksFor:firm,
+      alumniOf:{'@type':'CollegeOrUniversity', name:'Rutgers Business School'},
+      hasCredential:[
+        {'@type':'EducationalOccupationalCredential', name:'Certified Public Accountant (CPA)', credentialCategory:'License', validIn:{'@type':'State', name:'New Jersey'}},
+        {'@type':'EducationalOccupationalCredential', name:"Bachelor's degree in Accounting", credentialCategory:'Degree'}
+      ] },
     { ...website, '@type':'WebSite', name:'Botte CPA, LLC', url:site+'/', publisher:firm },
     { '@type':path === '/about/' ? 'AboutPage' : path === '/contact/' ? 'ContactPage' : 'WebPage','@id':canonical+'#page', url:canonical, name:title, description, isPartOf:website,
       about:path === '/about/' ? person : firm },
