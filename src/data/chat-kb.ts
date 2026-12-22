@@ -532,7 +532,7 @@ const KB_ENTRIES: KbEntry[] = [
       'book an appointment': 5,
     },
     reply: {
-      text: 'Call 732-281-2700 to ask about availability or appointments.\nEmail nick@bottecpa.com for general questions only.\nFax 732-281-2702',
+      text: 'Phone / Fax: 732-281-2700\nEmail nick@bottecpa.com for general questions only.',
       links: [{ label: 'Office & Contact', href: '/contact/' }],
       actions: [
         { label: 'Start an inquiry', type: 'inquiry' },
