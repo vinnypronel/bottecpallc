@@ -1,11 +1,12 @@
 :root {
-  --font-sans: var(--sans, 'Manrope', system-ui, -apple-system, sans-serif);
-  --font-display: var(--display, 'Lora', Georgia, serif);
-  --ink: #102942;
-  --ink-soft: #44596c;
-  --accent: #24639e;
-  --mist: #edf4f9;
-  --rule: #c3d3df;
+  --font-sans: var(--sans, 'Karla', system-ui, -apple-system, sans-serif);
+  --font-display: var(--display, 'Libre Caslon Text', Georgia, serif);
+  --ink: #102b40;
+  --ink-soft: #344c5c;
+  --accent: #255777;
+  --mist: #f4f3ed;
+  --rule: #c9d0cc;
+  --ivory: #f9f7f2;
   --paper: #fefefe;
   --section-space: clamp(3.25rem, 6.6vw, 6.5rem);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

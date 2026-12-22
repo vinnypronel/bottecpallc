@@ -3,7 +3,7 @@
   overflow-wrap: anywhere;
 }
 .inside-head {
-  background: linear-gradient(112deg,#f2f7fb 5%,#e3eff8);
+  background: var(--ivory);
   padding: clamp(1rem,2.5vw,2.75rem) 0 clamp(2rem,4.75vw,5.5rem);
 }
 .inside-head nav {
@@ -40,9 +40,9 @@
 .inside-intro { align-items: center; }
 .inside :is(h1,h2) {
   font-family: var(--font-display);
-  font-weight: 450;
-  line-height: 1.07;
-  letter-spacing: -.028em;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.04em;
   margin: 0;
   text-wrap: balance;
 }

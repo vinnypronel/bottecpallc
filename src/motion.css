@@ -1,25 +1,25 @@
 @font-face {
-  font-family: Lora;
-  src: url('/fonts/lora.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Libre Caslon Text';
+  src: url('/fonts/libre-caslon-text.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: Lora;
-  src: url('/fonts/lora-italic.woff2') format('woff2');
-  font-weight: 400 700;
+  font-family: 'Libre Caslon Text';
+  src: url('/fonts/libre-caslon-text-italic.woff2') format('woff2');
+  font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Manrope';
-  src: url('/fonts/manrope.woff2') format('woff2');
+  font-family: 'Karla';
+  src: url('/fonts/karla.woff2') format('woff2');
   font-weight: 200 800;
   font-display: swap;
 }
 :root {
-  --display: Lora, Georgia, serif;
-  --sans: 'Manrope', system-ui, sans-serif;
+  --display: 'Libre Caslon Text', Georgia, serif;
+  --sans: 'Karla', system-ui, sans-serif;
   --action-offset: 0px;
   --safe: env(safe-area-inset-bottom, 0px);
   --edge: max(5.5vw, env(safe-area-inset-left), env(safe-area-inset-right));
