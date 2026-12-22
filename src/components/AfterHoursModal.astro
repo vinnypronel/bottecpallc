@@ -1,3 +1,6 @@
+---
+import AppointmentNote from './AppointmentNote.astro';
+---
 <dialog id="after-hours-modal" class="after-hours-dialog" aria-labelledby="after-hours-title" data-lenis-prevent>
   <div class="after-hours-card">
     <div class="after-hours-header">
@@ -13,8 +16,8 @@
         It’s outside our office hours. Would you like to call <strong>732-281-2700</strong> now?
       </p>
       <p class="after-hours-schedule">
-        <strong>Office Hours:</strong> Mon–Fri · 8:30 am–4:30 pm<br />
-        Additional availability by appointment only.
+        <strong>Office Hours:</strong> Mon–Fri · 8:30 am–4:30 pm
+        <AppointmentNote />
       </p>
       <div class="after-hours-actions">
         <a id="after-hours-confirm" class="call" href="tel:+17322812700" data-confirm-call>
@@ -153,5 +156,12 @@
   }
   .after-hours-actions .back {
     margin: 0 auto;
+  }
+  @media (min-width: 700px) and (max-height: 550px) {
+    #after-hours-modal { width: min(38rem, 94vw); }
+    .after-hours-actions { display: grid; grid-template-columns: 1fr 1.4fr; }
+    .after-hours-actions .back { grid-column: 1 / -1; }
+    .after-hours-header { padding-block: .5rem; }
+    .after-hours-body { padding-block: .75rem; }
   }
 </style>

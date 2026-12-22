@@ -1,6 +1,7 @@
 ---
 import Site from "../layouts/Site.astro";
 import CallButton from "../components/CallButton.astro";
+import AppointmentNote from "../components/AppointmentNote.astro";
 import "../home.css";
 
 const services = [
@@ -118,8 +119,7 @@ const mapUrl = "https://www.google.com/maps/search/?api=1&query=44+Washington+St
         <div class="home-contact">
           <div>
             <h3>Office Hours</h3>
-            <p>Monday–Friday<br />8:30 AM–4:30 PM Eastern</p>
-            <p>Additional availability by appointment only.</p>
+            <p>Monday–Friday<br />8:30 AM–4:30 PM Eastern<AppointmentNote /></p>
           </div>
           <div>
             <h3>Contact</h3>

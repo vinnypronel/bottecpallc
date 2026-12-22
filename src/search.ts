@@ -1,4 +1,5 @@
 import { SEARCH_ITEMS, type SearchItem } from './data/search-index';
+import { startTransition } from './navigation';
 
 interface ScoredItem {
   item: SearchItem;
@@ -245,7 +246,7 @@ function initSearch() {
       if (event.defaultPrevented || !option?.dataset.url) return;
       closeModal();
       document.querySelector<HTMLDialogElement>('#mobile-menu[open]')?.close();
-      window.location.assign(option.dataset.url);
+      if (!startTransition(option.dataset.url)) window.location.assign(option.dataset.url);
     });
 
   document.addEventListener(
