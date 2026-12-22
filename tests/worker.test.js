@@ -24,6 +24,15 @@ test('Cloudflare only accepts inquiries on the live domain and blocks demo submi
   }
 });
 
+test('Production redirects web aliases while keeping inquiries on the secure apex', async () => {
+  for (const host of ['http://bottecpa.com', 'http://www.bottecpa.com', 'https://www.bottecpa.com']) {
+    const res = await worker.fetch(new Request(host + '/faq/?a=1&b=2'), live);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get('location'), origin + '/faq/?a=1&b=2');
+    assert.equal((await worker.fetch(post('{}', host), live)).status, 403);
+  }
+});
+
 test('Cloudflare passes ordinary paths to the Astro assets', async () => {
   const request = new Request(origin + '/faq/');
   const res = await worker.fetch(request, { ASSETS: { fetch: req => new Response(req.url) } });

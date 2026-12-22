@@ -11,6 +11,12 @@ function result(status) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (env.DEPLOYMENT_STAGE === 'production' &&
+        (url.hostname === 'www.bottecpa.com' || url.hostname === 'bottecpa.com') &&
+        url.origin !== 'https://bottecpa.com') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') return result(403);
+      return Response.redirect('https://bottecpa.com' + url.pathname + url.search, 301);
+    }
     if (url.pathname !== '/api/inquiry') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') {
       const response = result(405);

@@ -8,9 +8,11 @@ export default defineConfig(({ mode }) => {
       entrypoint: './worker.js',
       compatibilityDate: '2026-12-18',
       workersDev: !live,
+      ...(live ? { domains: ['bottecpa.com', 'www.bottecpa.com'] } : {}),
       previewUrls: false,
       observability: { enabled: true, logs: { invocationLogs: false } },
-      assets: { runWorkerFirst: ['/api/*'], notFoundHandling: '404-page' },
+      // Canonicalize www and HTTP before serving production assets.
+      assets: { runWorkerFirst: live ? true : ['/api/*'], notFoundHandling: '404-page' },
       env: {
         ASSETS: bindings.assets(),
         DEPLOYMENT_STAGE: bindings.text(live ? 'production' : 'demo'),
