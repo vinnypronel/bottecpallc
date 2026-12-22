@@ -101,14 +101,35 @@ const jsonLd = {
   <link rel="stylesheet" href="/style.css"/>
   {/* Native navigation avoids WebKit crashes when returning from a legal page. */}
   <script is:inline>
-    // Start the arrival animation before first paint, only after a local fade.
-    try {
-      const target = sessionStorage.getItem('botte:arrival');
-      sessionStorage.removeItem('botte:arrival');
-      if (target === location.pathname && performance.getEntriesByType('navigation')[0]?.type === 'navigate') {
-        document.documentElement.dataset.route = 'arriving';
+    // Animate the incoming document without delaying navigation or history restores.
+    if (performance.getEntriesByType('navigation')[0]?.type === 'navigate' &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const root = document.documentElement;
+      if (document.referrer.startsWith(location.origin + '/')) {
+        root.dataset.route = 'arriving';
+      } else if (!location.hash) {
+        try {
+          if (!sessionStorage.getItem('botte:intro')) {
+            sessionStorage.setItem('botte:intro', '1');
+            root.dataset.route = 'intro';
+          }
+        } catch { /* Skip the intro when storage is unavailable. */ }
       }
-    } catch { /* Storage can be disabled. */ }
+      if (root.dataset.route) {
+        const controller = new AbortController();
+        const clearMotion = () => {
+          delete root.dataset.route;
+          controller.abort();
+        };
+        const options = { signal: controller.signal };
+        for (const event of ['pagehide', 'pointerdown', 'keydown', 'wheel']) {
+          window.addEventListener(event, clearMotion, options);
+        }
+        root.addEventListener('animationend', event => {
+          if (event.animationName === 'route-sweep' || event.animationName === 'intro-fade') clearMotion();
+        }, options);
+      }
+    }
   </script>
   <script src="../interactions.ts"></script>
   <script src="../inquiry.ts"></script>
@@ -117,7 +138,7 @@ const jsonLd = {
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="bar wrap">
-      <a href="/" aria-label="Botte CPA home"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212"/></a>
+      <a href="/" aria-label="Botte CPA home"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212" fetchpriority="high"/></a>
       <SiteSearch />
       <nav aria-label="Main navigation">
         {navigation.map(item => <a href={item.href} aria-current={active(item.href)}>{item.name}</a>)}

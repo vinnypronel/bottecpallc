@@ -273,15 +273,6 @@
   #services .home-services-intro h2 { font-size: 2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .home-intro .eyebrow,
-  .home-intro h1,
-  .home-intro .lead,
-  .home .hero-actions { animation: home-lift .6s var(--ease-out) backwards; }
-  .home-intro h1 { animation-delay: 45ms; }
-  .home-intro .lead { animation-delay: 90ms; }
-  .home .hero-actions { animation-delay: 135ms; }
-  .home-photo img { animation: home-unfold .52s var(--ease-out); }
-  .home-photo figcaption { animation: home-lift .55s .22s var(--ease-out) backwards; }
   @supports (animation-timeline: view()) {
     .home-section .eyebrow::before {
       transform-origin: left;
@@ -298,14 +289,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before, .home *::after { transition: none; }
-}
-@keyframes home-lift {
-  from { opacity: .15; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes home-unfold {
-  from { clip-path: inset(0 0 12%); opacity: .86; }
-  to { clip-path: inset(0); opacity: 1; }
 }
 @keyframes home-rule {
   from { transform: scaleX(.22); }

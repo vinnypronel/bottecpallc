@@ -343,7 +343,7 @@ html .skip:focus {
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  html[data-route]::before {
+  html[data-route="arriving"]::before {
     content: "";
     pointer-events: none;
     position: fixed;
@@ -353,22 +353,44 @@ html .skip:focus {
     background: var(--accent);
     transform-origin: left;
     opacity: 0;
+    animation: route-sweep 250ms ease-out;
   }
-  html[data-route="leaving"]::before { animation: route-start 180ms ease-out both; }
-  html[data-route="arriving"]::before { animation: route-finish 420ms ease-out; }
-  html[data-route="leaving"] main { animation: route-out 180ms ease-in both; }
-  html[data-route="arriving"] main { animation: route-in 420ms cubic-bezier(.2,.7,.3,1); }
+  html[data-route="arriving"] main { animation: route-in 250ms ease-out; }
+  html[data-route="intro"]::before,
+  html[data-route="intro"]::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10000;
+    opacity: 0;
+  }
+  html[data-route="intro"]::before {
+    background: var(--paper);
+    animation: intro-fade 800ms ease-in-out;
+  }
+  html[data-route="intro"]::after {
+    margin: auto;
+    width: min(54vw, 16rem);
+    height: min(19.08vw, 5.66rem);
+    background: url('/media/botte-transparent.webp') center / contain no-repeat;
+    animation: intro-logo 800ms cubic-bezier(.22,.72,.32,1);
+  }
 }
-@keyframes route-out { to { opacity: 0; transform: translateY(-6px); } }
-@keyframes route-in { from { opacity: 0; transform: translateY(14px); } }
-@keyframes route-start {
-  from { opacity: 1; transform: scaleX(0); }
-  to { opacity: 1; transform: scaleX(.8); }
+@keyframes route-in { from { opacity: .18; transform: translateY(5px); } }
+@keyframes route-sweep {
+  from { transform: scaleX(0); opacity: 1; }
+  60% { opacity: 1; }
+  to { transform: scaleX(1); opacity: 0; }
 }
-@keyframes route-finish {
-  from { opacity: 1; transform: scaleX(.8); }
-  60% { opacity: 1; transform: scaleX(1); }
-  to { opacity: 0; }
+@keyframes intro-fade {
+  0%, 55% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes intro-logo {
+  0% { opacity: 0; clip-path: inset(0 50%); transform: translateY(6px); }
+  48%, 62% { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+  100% { opacity: 0; clip-path: inset(0); transform: translateY(-5px); }
 }
 @media (prefers-reduced-motion: reduce) {
   html:root {

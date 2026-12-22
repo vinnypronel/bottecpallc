@@ -1,5 +1,4 @@
 import { initScrolling } from './scrollbar';
-import './navigation';
 
 function initNavigation() {
   const root = document.documentElement;
