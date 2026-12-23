@@ -47,6 +47,8 @@ export function createVerification(target: HTMLElement, button: HTMLButtonElemen
     status.textContent = '';
     remove?.();
     remove = undefined;
+    // Clear any widget DOM left behind so a retry never renders a second one.
+    target.replaceChildren();
   }
 
   async function open() {

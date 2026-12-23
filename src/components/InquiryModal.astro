@@ -30,8 +30,8 @@ import { preferences } from '../data/inquiry.js';
           <div class="items"></div>
         </fieldset>
         <div class="actions">
-          <button class="primary">Continue</button>
           <button type="button" class="back">Back</button>
+          <button class="primary">Continue</button>
         </div>
       </form>
       <form id="inquiry-contact" method="dialog" autocomplete="off" hidden>
@@ -53,8 +53,8 @@ import { preferences } from '../data/inquiry.js';
         <p id="inquiry-warning" class="hint">Leave out links, tax IDs, bank details and confidential information.</p>
         <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"/></label>
         <div class="actions">
-          <button class="primary">{live ? 'Review inquiry' : 'Preview inquiry'}</button>
           <button type="button" class="back">Back</button>
+          <button class="primary">{live ? 'Review inquiry' : 'Preview inquiry'}</button>
         </div>
       </form>
       <div id="inquiry-review" hidden>
@@ -65,12 +65,13 @@ import { preferences } from '../data/inquiry.js';
         {live && <div id="inquiry-verification" data-sitekey={import.meta.env.PUBLIC_TURNSTILE_SITEKEY}></div>}
         <p role="alert" id="inquiry-error" hidden></p>
         <div class="actions">
+          <button type="button" class="back" id="edit">Edit details</button>
           {live ? <button type="button" class="primary" id="send-inquiry" disabled>Send inquiry</button>
             : <button type="button" class="primary" id="restart">Start again</button>}
-          <button type="button" class="back" id="edit">Edit details</button>
         </div>
       </div>
       <div id="inquiry-success" hidden>
+        <img class="success-logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212" loading="lazy"/>
         <h3 class="step-title" tabindex="-1">Thank you for your inquiry.</h3>
         <p>Your request was submitted to Botte CPA. If you have a deadline, please call <a href="tel:+17322812700">732-281-2700</a>.</p>
         <button type="button" class="primary" data-close-inquiry>Done</button>
@@ -194,7 +195,26 @@ import { preferences } from '../data/inquiry.js';
   #inquiry #demo-note { margin-top: 1rem; }
   #inquiry .actions { margin-top: 1rem; align-items: center; }
   #inquiry .actions > *, .after-hours-actions .back { min-height: 44px; }
-  #inquiry .actions .primary { justify-content: center; padding-inline: .9rem; }
+  #inquiry .actions { flex-wrap: nowrap; }
+  #inquiry .actions .primary { justify-content: center; padding-inline: .9rem; margin-left: auto; }
+  /* Back reads as a real button beside Continue, not a text link. */
+  #inquiry .actions .back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .82rem .9rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    background: var(--paper);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.35;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .22s, border-color .22s, color .22s;
+  }
+  #inquiry .actions .back:is(:hover, :focus-visible) { background: var(--mist); }
   #inquiry .summary { padding: 1rem; background: #f0f5f8; border-left: 3px solid #2866a4; }
   #inquiry .summary dt { color: #475968; font-size: .875rem; }
   #inquiry .summary dd { margin: .1rem 0 .7rem; overflow-wrap: anywhere; white-space: pre-wrap; }
@@ -202,7 +222,21 @@ import { preferences } from '../data/inquiry.js';
   #inquiry-error { color: #922b18; margin-top: .8rem; }
   #inquiry-verification { margin-top: .75rem; }
   #inquiry button:disabled { opacity: .7; cursor: wait; }
-  #inquiry-success .primary { margin-top: 1rem; }
+  /* Submitted step: centered, compact, with the wordmark above the message. */
+  #inquiry-success {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: .5rem;
+    padding-block: .25rem .5rem;
+  }
+  #inquiry-success[hidden] { display: none; }
+  #inquiry-success .success-logo { width: clamp(8.5rem, 42%, 11rem); height: auto; }
+  #inquiry-success .step-title { margin: 0; }
+  #inquiry-success p { margin: 0; max-width: 34ch; text-wrap: pretty; }
+  #inquiry-success p a { white-space: nowrap; }
+  #inquiry-success .primary { margin-top: .35rem; }
+  #inquiry:has(#inquiry-success:not([hidden])) #inquiry-step { text-align: center; margin: .5rem 0 .35rem; }
 
   @media (min-width: 700px) {
     #inquiry-modal { width: min(42rem, 94vw); }
@@ -226,7 +260,7 @@ import { preferences } from '../data/inquiry.js';
     .inquiry-dialog-header { padding-block: .5rem; }
     #inquiry #demo-note, #inquiry-step, #inquiry .field, #inquiry .actions { margin-top: .55rem; }
     #inquiry .step-title { margin-bottom: .5rem; }
-    #inquiry .method label, #inquiry .option, #inquiry .choices button, #inquiry .actions .primary {
+    #inquiry .method label, #inquiry .option, #inquiry .choices button, #inquiry .actions :is(.primary, .back) {
       min-height: 44px;
       padding-block: .4rem;
     }
