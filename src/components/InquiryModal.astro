@@ -237,6 +237,21 @@ import { preferences } from '../data/inquiry.js';
   #inquiry-success p a { white-space: nowrap; }
   #inquiry-success .primary { margin-top: .35rem; }
   #inquiry:has(#inquiry-success:not([hidden])) #inquiry-step { text-align: center; margin: .5rem 0 .35rem; }
+  /* Centre the dialog title to match, keeping the close button at the right edge. */
+  .inquiry-dialog-card:has(#inquiry-success:not([hidden])) .inquiry-dialog-header {
+    position: relative;
+    justify-content: center;
+  }
+  .inquiry-dialog-card:has(#inquiry-success:not([hidden])) #inquiry-modal-title {
+    text-align: center;
+    padding-inline: 2.75rem;
+  }
+  .inquiry-dialog-card:has(#inquiry-success:not([hidden])) .inquiry-close {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
 
   @media (min-width: 700px) {
     #inquiry-modal { width: min(42rem, 94vw); }
