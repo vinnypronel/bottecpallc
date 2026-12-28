@@ -1,0 +1,22 @@
+---
+interface Props {
+  heading?: string;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { heading = 'Find the office', headingLevel: Heading = 'h2' } = Astro.props;
+const address = '44 Washington Street, Suite 106, Toms River, NJ 08753';
+const query = encodeURIComponent(address);
+const embed = `https://www.google.com/maps?q=${query}&z=16&output=embed`;
+---
+<section class="office-map" aria-labelledby="office-map-title">
+  <Heading id="office-map-title">{heading}</Heading>
+  <div class="office-map-frame">
+    <iframe
+      src={embed}
+      title={`Google Map showing Botte CPA, LLC at ${address}`}
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      allowfullscreen></iframe>
+  </div>
+</section>
