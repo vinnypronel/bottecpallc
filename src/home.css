@@ -212,6 +212,8 @@
 .home-contact p:has(a, .fax-number) { display: flex; flex-wrap: wrap; align-items: center; column-gap: .3em; }
 .home .home-contact p:not(.eyebrow) { margin: 0; }
 @media (min-width: 1101px) {
+  /* The three cards share one row, so land every card anchor on the section heading. */
+  .home-service-list article { scroll-margin-top: 13.875rem; }
   #services.home-split { display: block; }
   .home-services-intro { position: static; padding: 0 0 2rem; }
   .home-service-list {
