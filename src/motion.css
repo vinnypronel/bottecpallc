@@ -59,22 +59,25 @@ html .skip:focus {
   font-weight: 500;
 }
 .bar nav > a {
+  --link-fx-color: var(--accent);
   display: flex;
   align-items: center;
   min-height: max(44px, 2.75rem);
   text-decoration: none;
-  background: linear-gradient(var(--accent), var(--accent)) left 95%/0 1px no-repeat;
-  transition: background-size .22s;
 }
 .bar nav > a:hover, .bar nav > a:focus-visible {
-  background-size: 100% 1px;
   color: var(--accent);
+}
+.bar nav > a:hover .link-fx::after,
+.bar nav > a:focus-visible .link-fx::after,
+.bar nav > a[aria-current] .link-fx::after {
+  transform: scaleX(1);
 }
 .bar nav > a[aria-current], #mobile-menu nav > a[aria-current] {
   color: var(--accent);
   font-weight: 650;
 }
-.bar nav > a[aria-current] { background-size: 100% 2px; }
+.bar nav > a[aria-current] .link-fx::after { height: 2px; }
 .bar #site-search-trigger {
   width: clamp(12rem, 16vw, 15rem);
   min-height: max(36px, 2.375rem);
@@ -98,7 +101,7 @@ html .skip:focus {
   display: none;
 }
 .site-footer {
-  --footer-accent: #b3d6f5;
+  --link-fx-color: #b3d6f5;
   overflow-wrap: anywhere;
   overflow-x: clip;
   background: var(--ink);
@@ -165,7 +168,7 @@ html .skip:focus {
   bottom: -2px;
   left: 0;
   height: 1px;
-  background: var(--footer-accent);
+  background: var(--link-fx-color);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform .24s ease;
@@ -176,7 +179,7 @@ html .skip:focus {
   width: 13px;
   height: 10px;
   margin-left: 7px;
-  background: var(--footer-accent);
+  background: var(--link-fx-color);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5h11M8 1l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 10' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 5h11M8 1l4 4-4 4'/%3E%3C/svg%3E") center / contain no-repeat;
   opacity: 0;

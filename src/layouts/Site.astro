@@ -142,7 +142,7 @@ const jsonLd = {
       <a href="/" aria-label="Botte CPA home"><img class="logo" src="/media/botte-transparent.webp" alt="Botte CPA, LLC" width="600" height="212" fetchpriority="high"/></a>
       <SiteSearch />
       <nav aria-label="Main navigation">
-        {navigation.map(item => <a href={item.href} aria-current={active(item.href)}>{item.name}</a>)}
+        {navigation.map(item => <a href={item.href} aria-current={active(item.href)}><span class="link-fx">{item.name}</span></a>)}
       </nav>
       <button id="menu-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span></button>
     </div>
